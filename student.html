@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.jpg">
+<title>Student · Sahapaati-The Learning Solutions LLP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1f5e;--ink2:#43348f;--sf:#f2b134;--bg:#f5f3fb;--card:#fff;--tx:#1d1a33;--mu:#625e80;--ln:#dedaf0;--ok:#157347;--okb:#e6f4ec;--er:#b3261e;--erb:#fdecea;--wa:#8a5a00;--wab:#fff3d6;
+--h:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--b:"Public Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--b);background:var(--bg);color:var(--tx);line-height:1.55;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+.boot{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mu);text-align:center;padding:20px}
+.boot[hidden]{display:none}
+.sp{width:30px;height:30px;border:3px solid var(--ln);border-top-color:var(--ink2);border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+aside{position:fixed;inset:0 auto 0 0;width:240px;background:var(--ink);color:#fff;display:flex;flex-direction:column;z-index:40;transition:transform .2s}
+.brand{padding:18px 20px;font:700 1.2rem var(--h)}
+nav{padding:0 10px 20px;flex:1;overflow-y:auto}
+nav a{display:block;padding:9px 12px;margin:2px 0;border-radius:7px;color:#d9d4f7;text-decoration:none;font-size:.94rem;border-left:3px solid transparent}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.on{background:rgba(255,255,255,.13);color:#fff;border-left-color:var(--sf);font-weight:600}
+.scrim{display:none;position:fixed;inset:0;background:rgba(15,10,50,.5);z-index:30}
+header{position:sticky;top:0;z-index:20;margin-left:240px;height:60px;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 24px}
+header h1{font:700 1.2rem var(--h);flex:1}
+.ib{position:relative;border:1px solid var(--ln);background:var(--card);border-radius:8px;height:38px;min-width:38px;padding:0 10px;cursor:pointer}
+#burger{display:none}
+.bd{position:absolute;top:-6px;right:-6px;background:var(--er);color:#fff;font-size:.7rem;border-radius:9px;padding:0 5px;min-width:18px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink2);color:#fff;border:0;font-weight:700;cursor:pointer;background-size:cover;background-position:center}
+.pop{position:absolute;right:0;top:46px;width:min(330px,88vw);background:var(--card);border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px rgba(30,20,90,.15);padding:8px;display:none;z-index:50}
+.pop.show{display:block}.pop .it{padding:8px;border-bottom:1px solid var(--ln);font-size:.88rem}.pop .it:last-child{border:0}
+.pop button.row{width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px;cursor:pointer}
+.pop button.row:hover{background:var(--bg)}
+.wr{position:relative}
+main{margin-left:240px;padding:24px;max-width:1400px}
+.ban{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.ban b{font:700 1.7rem var(--h);display:block}.ban span{color:#cbc4f5;font-size:.92rem;margin-right:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.k{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px;border-top:3px solid var(--sf)}
+.k b{display:block;font:700 1.8rem var(--h);color:var(--ink2)}.k span{color:var(--mu);font-size:.86rem}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px}
+.pn{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}.g2 .pn{margin:0}
+.pn h3{font:700 1.05rem var(--h);margin-bottom:12px}
+.pb{height:9px;background:var(--bg);border-radius:5px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ink2)}
+.row2{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;margin:8px 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.cc{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.cc h3{font:700 1.1rem var(--h)}.cc p{color:var(--mu);font-size:.9rem}
+.tb{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tb input{flex:1;min-width:180px;height:40px;border:1.5px solid var(--ln);border-radius:8px;padding:0 12px;background:var(--card)}
+.btn{height:38px;padding:0 15px;border-radius:8px;border:0;background:var(--ink2);color:#fff;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--ink2);border:1.5px solid var(--ln)}.btn.sm{height:30px;padding:0 11px;font-size:.84rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.tw{background:var(--card);border:1px solid var(--ln);border-radius:10px;overflow-x:auto;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+th{background:#f8f7fd;font-weight:600;color:var(--mu)}
+.em{padding:34px;text-align:center;color:var(--mu)}
+.bg{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.8rem;font-weight:600;background:var(--wab);color:var(--wa)}
+.bg.g{background:var(--okb);color:var(--ok)}.bg.r{background:var(--erb);color:var(--er)}
+h2.sec{font:700 1.1rem var(--h);margin:20px 0 10px}
+.ln{display:grid;grid-template-columns:310px 1fr;gap:16px;align-items:start}
+.tr{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px;position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
+.tr h4{font:700 .95rem var(--h);margin:12px 0 4px;color:var(--ink2)}.tr h5{font-size:.82rem;color:var(--mu);margin:8px 0 2px;font-weight:600}
+.tr button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:.9rem}
+.tr button:hover{background:var(--bg)}.tr button.cur{background:var(--ink);color:#fff}
+.ls{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:22px;min-height:300px}
+.ls h2{font:700 1.4rem var(--h)}.ls .tx{white-space:pre-wrap;margin:14px 0}
+.md{margin:14px 0}.md iframe,.md video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}.md img{max-width:100%;border-radius:8px}
+.mt{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--ln);border-radius:8px;margin:8px 0;text-decoration:none;color:var(--ink2);font-weight:600}
+.lf{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--ln)}
+dialog{border:0;border-radius:12px;padding:0;width:min(620px,94vw);box-shadow:0 20px 60px rgba(15,10,50,.35)}
+dialog::backdrop{background:rgba(15,10,50,.5)}
+dialog form,dialog .dv{padding:22px;max-height:90vh;overflow:auto}
+dialog h2{font:700 1.25rem var(--h);margin-bottom:12px}
+.fg label{display:block;font-weight:600;font-size:.86rem;margin:12px 0 4px}
+.fg input,.fg select,.fg textarea{width:100%;border:1.5px solid var(--ln);border-radius:8px;padding:9px 11px;background:#fff}
+.fg input[readonly]{background:var(--bg);color:var(--mu)}.fg textarea{min-height:90px;resize:vertical}
+.fe{background:var(--erb);color:var(--er);padding:9px 12px;border-radius:8px;margin-top:12px;display:none;font-size:.9rem}
+.fa{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.pf{display:grid;grid-template-columns:140px 1fr;gap:22px;align-items:start}
+.ph{width:120px;height:120px;border-radius:50%;background:var(--ink2) center/cover;color:#fff;display:grid;place-items:center;font:700 2.4rem var(--h)}
+.cert{border:8px double var(--ink2);padding:36px 24px;text-align:center;background:#fff;font-family:Georgia,serif}
+.cert h2{font:700 2rem Georgia,serif;color:var(--ink2);margin:0}.cert .nm{font-size:1.8rem;margin:14px 0;border-bottom:1px solid var(--ln);display:inline-block;padding:0 20px}
+#xm{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column}#xm[hidden]{display:none}
+.xh{display:flex;gap:14px;align-items:center;padding:12px 20px;background:var(--ink);color:#fff}.xh b{flex:1;font:700 1.1rem var(--h)}
+.tmr{font:700 1.3rem var(--h);background:rgba(255,255,255,.15);padding:2px 12px;border-radius:8px}.tmr.low{background:var(--er)}
+.xb{flex:1;display:grid;grid-template-columns:1fr 240px;gap:16px;padding:20px;overflow:auto}
+.xq{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:24px}
+.xq h3{font:600 1.15rem var(--b);white-space:pre-wrap;margin:6px 0 18px}
+.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.op.sel{border-color:var(--ink2);background:#efecfb}.op b{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.op.sel b{background:var(--ink2);color:#fff}
+.xn{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;align-self:start}
+.xn div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.xn button{height:34px;border:1px solid var(--ln);border-radius:6px;background:#fff;cursor:pointer}.xn button.an{background:var(--okb);border-color:var(--ok)}.xn button.cu{outline:2px solid var(--ink2)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:400;display:grid;gap:8px}
+#toast div{background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25)}#toast div.e{background:var(--er)}
+@media(max-width:900px){aside{transform:translateX(-100%)}aside.open{transform:none}.scrim.show{display:block}header,main{margin-left:0}#burger{display:block}main{padding:16px}header{padding:0 14px}.ln{grid-template-columns:1fr}.tr{position:static;max-height:none}.pf{grid-template-columns:1fr}.xb{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:2s!important;transition:none!important}}
+.brand img{width:40px;height:40px;flex:none;border-radius:9px;background:#fff;padding:2px;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="boot" id="boot"><div class="sp"></div><span id="bootMsg">Checking your access…</span></div>
+<div class="scrim" id="scrim"></div>
+<aside id="side"><div class="brand" style="display:flex;gap:10px;align-items:center"><img src="assets/logo.jpg" alt="Sahapaati-The Learning Solutions LLP logo"><div>Sahapaati-The Learning Solutions LLP<small style="display:block;font:500 .85rem var(--b);color:var(--sf);margin-top:2px">Student</small></div></div><nav id="nav"></nav></aside>
+<header>
+  <button class="ib" id="burger" aria-label="Open menu">☰</button><h1 id="ttl">Dashboard</h1>
+  <div class="wr"><button class="ib" id="bell" aria-label="Notifications">🔔<span class="bd" id="bd" hidden>0</span></button><div class="pop" id="bellPop"></div></div>
+  <div class="wr"><button class="av" id="avb" aria-label="Profile menu">S</button>
+    <div class="pop" id="prof"><div class="it"><b id="pn"></b><br><span id="pe" style="color:var(--mu)"></span></div><button class="row" onclick="location.hash='profile'">My profile</button><button class="row" id="out">Log out</button></div></div>
+</header>
+<main id="view"></main>
+
+<div id="xm" hidden><div class="xh"><b id="xt"></b><span class="tmr" id="xtm"></span><button class="btn" id="xs" style="background:var(--sf);color:#1a1500">Submit exam</button></div><div class="xb"><div class="xq" id="xq"></div><div class="xn" id="xn"></div></div></div>
+
+<dialog id="asm"><form id="af" novalidate class="fg"><h2 id="at"></h2><div id="ai" style="font-size:.92rem;color:var(--mu)"></div>
+  <label for="al">Submission link (Google Drive, GitHub, document URL…)</label><input id="al" type="url" placeholder="https://">
+  <label for="an">Notes or answer text</label><textarea id="an"></textarea>
+  <div class="fe" id="ae" role="alert"></div><div class="fa"><button type="button" class="btn sec" id="ac">Cancel</button><button class="btn" id="as">Submit</button></div></form></dialog>
+<dialog id="rdlg"><form id="rf" novalidate class="fg"><h2>Register with research faculty</h2><div id="ri" style="font-size:.92rem;color:var(--mu)"></div>
+  <label for="rt">Research topic / area of interest</label><input id="rt" type="text" maxlength="160">
+  <label for="rn">Note to your faculty (optional)</label><textarea id="rn" maxlength="500"></textarea>
+  <div class="fe" id="re" role="alert"></div><div class="fa"><button type="button" class="btn sec" id="rc">Cancel</button><button class="btn" id="rs">Register</button></div></form></dialog>
+<dialog id="edlg"><form id="ef" novalidate class="fg" style="max-height:88vh;overflow:auto"><h2 id="et"></h2><div id="ei" style="font-size:.92rem;color:var(--mu)"></div><div id="eq"></div>
+  <div class="fe" id="ee" role="alert"></div><div class="fa"><button type="button" class="btn sec" id="ec">Cancel</button><button class="btn" id="es">Submit answers</button></div></form></dialog>
+<dialog id="cdlg"><div class="dv"><div id="cb"></div><div class="fa"><button class="btn sec" id="cc">Close</button><button class="btn" id="cp">Print</button></div></div></dialog>
+<dialog id="note"><div class="dv"><h2 id="nt"></h2><p id="nm"></p><div class="fa"><button class="btn" id="no">OK</button></div></div></dialog>
+<dialog id="ask"><form method="dialog"><h2>Please confirm</h2><p id="askMsg"></p><div class="fa"><button value="cancel" class="btn sec">Cancel</button><button value="ok" class="btn" id="askOk">OK</button></div></form></dialog>
+<div id="toast" aria-live="polite"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,get,set,onValue,query,orderByChild,equalTo,push,update,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const cfg={apiKey:"AIzaSyD6lODBBgQ7BcPTZROiahPVCAClvk_vX7U",authDomain:"lms-187f0.firebaseapp.com",databaseURL:"https://lms-187f0-default-rtdb.firebaseio.com",projectId:"lms-187f0",storageBucket:"lms-187f0.firebasestorage.app",messagingSenderId:"50010372847",appId:"1:50010372847:web:8c9817b9bbb77d7aeff91a",measurementId:"G-60S78E401S"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
+const PORTALS={admin:"admin.html",coordinator:"coordinator.html",faculty:"faculty.html"};
+const LOGIN="index.html";
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const E=o=>Object.entries(o||{}),V_=o=>Object.values(o||{}),T=v=>esc(v===undefined||v===null||v===""?"—":v);
+const pcn=(a,b)=>b?Math.round(a/b*100):0;
+const fmt=(v,t)=>{if(!v)return"—";const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString(undefined,t?{dateStyle:"medium",timeStyle:"short"}:{dateStyle:"medium"})};
+const toast=(t,e)=>{const d=document.createElement("div");d.textContent=t;if(e)d.className="e";$("#toast").append(d);setTimeout(()=>d.remove(),4000)};
+const errMsg=e=>/permission/i.test(e?.message||"")?"Not allowed. Your account cannot do that.":(e?.message||"Something went wrong.");
+const ask=(msg,ok="OK")=>new Promise(r=>{const d=$("#ask");$("#askMsg").textContent=msg;$("#askOk").textContent=ok;d.returnValue="";d.onclose=()=>r(d.returnValue==="ok");d.showModal()});
+const note=(t,m)=>{$("#nt").textContent=t;$("#nm").textContent=m;$("#note").showModal()};$("#no").onclick=()=>$("#note").close();
+const badge=v=>{if(!v)return"—";const s=String(v).toLowerCase(),c=/^(active|completed|verified|evaluated|pass|passed|approved)$/.test(s)?"g":/^(fail|failed|overdue|revoked|dropped|timed out|closed|rejected)$/.test(s)?"r":"";return `<span class="bg ${c}">${esc(v)}</span>`};
+const url=u=>/^https?:\/\//i.test(String(u||""))?u:"";
+const bar=p=>`<div class="pb"><i style="width:${p}%"></i></div>`;
+const byOrder=(a,b)=>(a[1].order||0)-(b[1].order||0)||String(a[1].title).localeCompare(b[1].title);
+
+/* ---------- data ---------- */
+let UID,ST="",STN="",S={},OFF=0,GR=[];
+const D={enrollments:{},submissions:{},attempts:{},results:{},certificates:{},progress:{},courses:{},schools:{},subjects:{},modules:{},lessons:{},materials:{},assignments:{},exams:{},announcements:{},notifications:{},researchFaculty:{},researchRegistrations:{},entryQuestions:{},entryResults:{}};
+const loaded={},part={announcements:[{},{}],notifications:[{},{}]},Qc={};
+const NEED=Object.keys(D);
+const now=()=>Date.now()+OFF;
+const grade=p=>(GR.find(g=>p>=g.min)||{}).grade||"—";
+const myCids=()=>new Set(V_(D.enrollments).map(e=>e.course));
+const lessonsOf=cid=>{const m=E(D.modules).filter(([,x])=>x.course===cid).map(([i])=>i);return E(D.lessons).filter(([,l])=>m.includes(l.module)&&l.status!=="draft")};
+function cp(cid){
+  const p=D.progress[cid]||{},ls=lessonsOf(cid).map(x=>x[0]),have=p.lessons||{},done=ls.filter(i=>have[i]).length,e=V_(D.enrollments).find(x=>x.course===cid)||{};
+  const pct=e.status==="completed"?100:ls.length?Math.round(done/ls.length*100):Math.round(e.progress||0);
+  return {done,total:ls.length,pct,last:p.lastActivity,status:pct>=100?"completed":(e.status||"active")}}
+const enrolled=()=>E(D.enrollments).filter(([,e])=>D.courses[e.course]);
+const asgList=()=>{const c=myCids();return E(D.assignments).filter(([,a])=>c.has(a.course)&&a.status!=="draft")};
+const subOf=aid=>V_(D.submissions).find(s=>s.assignment===aid);
+function asgStatus(a,s){if(s)return s.status==="evaluated"?"evaluated":"submitted";return a.deadline&&new Date(a.deadline)<now()?"overdue":"pending"}
+const examList=()=>{const c=myCids();return E(D.exams).filter(([,x])=>c.has(x.course)&&x.status==="published")};
+const examEnd=(a,x)=>(a.createdAt||0)+(x.duration||0)*60000;
+const annList=()=>V_(D.announcements).filter(a=>a.audience!=="coordinators").sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+
+/* ---------- views ---------- */
+let cur={k:"dashboard"},Q="",LS={};
+const view=$("#view");
+const tbl=(heads,rows,empty)=>{const f=rows.filter(r=>!Q||r.join(" ").replace(/<[^>]+>/g,"").toLowerCase().includes(Q));
+  return f.length?`<div class="tw"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${f.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<div class="tw"><p class="em">${rows.length?"No matches for your search.":empty}</p></div>`};
+const kpi=a=>`<div class="kp">${a.map(([l,v])=>`<div class="k"><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+
+const VIEWS={
+ dashboard:{t:"Dashboard",html(){
+  const en=enrolled(),pr=en.map(([,e])=>cp(e.course)),done=pr.filter(p=>p.status==="completed").length,avg=pr.length?Math.round(pr.reduce((t,p)=>t+p.pct,0)/pr.length):0;
+  const al=asgList().map(([id,a])=>asgStatus(a,subOf(id))),pass=V_(D.results).filter(r=>r.status==="pass").length,fail=V_(D.results).filter(r=>r.status==="fail").length;
+  const an=annList().slice(0,3);
+  return `<div class="ban"><b>Welcome, ${esc(S.name||"student")}</b><span>Student ID: ${T(S.studentId)}</span><span>State: ${esc(STN)}</span></div>`+
+  kpi([["Enrolled courses",en.length],["Active courses",en.length-done],["Completed courses",done],["Overall progress",avg+"%"],["Exams passed / failed",`${pass} / ${fail}`],["Certificates",V_(D.certificates).length],["Research faculty",D.researchRegistrations[UID]?(D.researchRegistrations[UID].status||"pending"):"Not registered"]])+
+  `<div class="g2"><div class="pn"><h3>Assignment status</h3>${[["Not submitted",al.filter(s=>s==="pending").length],["Overdue",al.filter(s=>s==="overdue").length],["Submitted",al.filter(s=>s==="submitted").length],["Evaluated",al.filter(s=>s==="evaluated").length]].map(([l,v])=>`<div class="row2"><span>${l}</span><b>${v}</b></div>`).join("")}</div>
+  <div class="pn"><h3>Course progress</h3>${en.length?en.map(([,e],i)=>`<div class="row2"><span>${esc(D.courses[e.course].title)}</span><b>${pr[i].pct}%</b></div>${bar(pr[i].pct)}`).join(""):`<p class="em">You are not enrolled in any course yet.</p>`}</div></div>
+  <div class="pn"><h3>Latest announcements</h3>${an.length?an.map(a=>`<div class="row2"><b>${esc(a.title)}</b><span>${fmt(a.createdAt)}</span></div><p style="color:var(--mu);font-size:.9rem">${esc(a.message)}</p>`).join(""):`<p class="em">No announcements.</p>`}</div>`}},
+
+ profile:{t:"My profile",static:1,html(){
+  const f=(l,v)=>`<label>${l}</label><input value="${esc(v||"")}" readonly>`;
+  return `<div class="pn"><form id="pf" class="pf fg" novalidate><div><div class="ph" id="phv" style="${S.photo?`background-image:url('${esc(S.photo)}')`:""}">${S.photo?"":esc((S.name||"S")[0].toUpperCase())}</div><label for="pph" style="margin-top:14px">Profile photo</label><input id="pph" type="file" accept="image/*"></div>
+  <div><label for="pnm">Name *</label><input id="pnm" value="${esc(S.name)}" maxlength="80">
+  <label for="pph2">Phone</label><input id="pph2" type="tel" value="${esc(S.phone)}" maxlength="30">
+  <label for="pdob">Date of birth</label><input id="pdob" type="date" value="${esc(S.dob)}">
+  <label for="padr">Address</label><textarea id="padr" maxlength="300">${esc(S.address)}</textarea>
+  ${f("Email",S.email)}${f("Student ID",S.studentId)}${f("State",STN)}${f("Course",D.courses[S.course]?.title||"")}${f("Account status",S.status)}
+  <p style="color:var(--mu);font-size:.85rem;margin-top:10px">Email, student ID, state, course and status are managed by your administrator.</p>
+  <div class="fe" id="pe2" role="alert"></div><div class="fa"><button class="btn" id="psv">Save changes</button></div></div></form></div>`}},
+
+ enroll:{t:"Browse & enroll",search:"Search courses or schools…",html(){
+  const act=E(D.courses).filter(([,c])=>c.status==="active"),en={};V_(D.enrollments).forEach(e=>en[e.course]=e);
+  const qn=cid=>E(D.entryQuestions).filter(([,q])=>q.course===cid).length;
+  const match=([id,c])=>!Q||(c.title+" "+(D.schools[c.school]?.name||"")+" "+(c.description||"")).toLowerCase().includes(Q);
+  const card=([cid,c])=>{
+    const e=en[cid],r=D.entryResults[`${UID}_${cid}`],req=c.entryTest!=="none",n=qn(cid),need=Number(c.entryPass)||50;
+    let st,btn;
+    if(e){st=badge(e.status==="completed"?"completed":e.status||"active");btn=`<button class="btn sm sec" data-act="learn" data-id="${esc(cid)}" ${e.status==="dropped"?"disabled":""}>Open course</button>`}
+    else if(!req){st=`<span class="bg">Open enrolment</span>`;btn=`<button class="btn sm" data-act="enr" data-id="${esc(cid)}">Enroll now</button>`}
+    else if(r&&r.passed){st=`<span class="bg g">Test passed · ${esc(r.percent)}%</span>`;btn=`<button class="btn sm" data-act="enr" data-id="${esc(cid)}">Enroll now</button>`}
+    else if(!n){st=`<span class="bg">Entry test not ready</span>`;btn=`<button class="btn sm" disabled>Not available yet</button>`}
+    else{st=r?`<span class="bg r">Last score ${esc(r.percent)}% · need ${need}%</span>`:`<span class="bg">Entry test required</span>`;btn=`<button class="btn sm" data-act="etest" data-id="${esc(cid)}">${r?"Retake entry test":"Take entry test"}</button>`}
+    return `<div class="cc"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(c.title)}</h3></div><div>${st}</div><p>${esc((c.description||"No description yet.").slice(0,140))}</p><p><small>${T(c.duration)} · Instructor: ${T(c.instructor)}${req&&n?` · Entry test: ${n} MCQs, pass ${need}%`:""}</small></p><div style="margin-top:auto">${btn}</div></div>`};
+  const groups={};act.filter(match).forEach(x=>{(groups[x[1].school||""]=groups[x[1].school||""]||[]).push(x)});
+  const keys=Object.keys(groups).sort((a,b)=>(D.schools[a]?.order||99)-(D.schools[b]?.order||99));
+  if(!keys.length)return `<div class="pn"><p class="em">${Q?"No courses match your search.":"No courses are open for enrolment yet."}</p></div>`;
+  return `<div class="pn" style="background:#efecfb"><b>How it works</b><p style="color:var(--mu);font-size:.92rem;margin-top:4px">1) Choose a course. 2) Take its entry MCQ test. 3) Pass it, then press <b>Enroll now</b>.</p></div>`+
+   keys.map(k=>`<h2 class="sec">${esc(D.schools[k]?.name||"Other courses")}</h2><div class="cards">${groups[k].sort((a,b)=>String(a[1].title).localeCompare(b[1].title)).map(card).join("")}</div>`).join("")}},
+
+ courses:{t:"My courses",search:"Search courses…",html(){
+  const en=enrolled().filter(([,e])=>!Q||D.courses[e.course].title.toLowerCase().includes(Q));
+  if(!en.length)return `<div class="pn"><p class="em">${Q?"No matches.":"You are not enrolled in any course yet. Open <a href=\"#enroll\"><b>Browse &amp; enroll</b></a> to choose a course and take its entry test."}</p></div>`;
+  return `<div class="cards">${en.map(([,e])=>{const c=D.courses[e.course],p=cp(e.course);return `<div class="cc"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(c.title)}</h3>${badge(p.status)}</div><p>${esc((c.description||"No description yet.").slice(0,130))}</p><p><small>${esc(D.schools[c.school]?.name||"")}</small></p><p>Instructor: ${T(c.instructor)} · ${T(c.duration)}</p><div class="row2"><span>${p.done} of ${p.total} lessons</span><b>${p.pct}%</b></div>${bar(p.pct)}<button class="btn" data-act="learn" data-id="${esc(e.course)}" style="margin-top:8px">${p.pct?"Continue learning":"Start learning"}</button></div>`}).join("")}</div>`}},
+
+ research:{t:"Research faculty",search:"Search research faculty…",html(){
+  const reg=D.researchRegistrations[UID],fac=E(D.researchFaculty).filter(([,f])=>f.status!=="inactive"),locked=reg&&reg.status==="approved";
+  const mine=reg?`<div class="pn"><h3>My research registration</h3><div class="row2" style="margin-top:0"><b>${esc(D.researchFaculty[reg.faculty]?.name||reg.facultyName||"Research faculty")}</b>${badge(reg.status||"pending")}</div>
+   <p style="color:var(--mu);font-size:.9rem;margin:4px 0">Topic / area: ${T(reg.topic)}</p>${reg.notes?`<p style="color:var(--mu);font-size:.9rem;margin:4px 0">Your note: ${esc(reg.notes)}</p>`:""}${reg.remarks?`<p style="font-size:.9rem;margin:4px 0"><b>Coordinator remarks:</b> ${esc(reg.remarks)}</p>`:""}
+   <p style="color:var(--mu);font-size:.85rem;margin-top:8px">${locked?"Your registration is approved. Contact your coordinator if you need to change it.":reg.status==="rejected"?"This registration was not approved. You can register with a research faculty again below.":"Waiting for your coordinator to approve. You can change your choice until then."}</p></div>`
+   :`<div class="pn"><h3>My research registration</h3><p class="em" style="padding:12px">You have not registered with a research faculty yet. Choose one below.</p></div>`;
+  const rows=fac.map(([id,f])=>[T(f.name),T(f.department),T(f.specialization),T(f.email),reg&&reg.faculty===id?badge(reg.status||"pending"):"—",
+   `<button class="btn sm ${reg&&reg.faculty===id?"sec":""}" data-act="reg" data-id="${esc(id)}" ${locked?"disabled":""}>${reg&&reg.faculty===id?"Update":"Register"}</button>`]);
+  return mine+`<h2 class="sec">Research faculty in ${esc(STN)}</h2>`+tbl(["Name","Department","Research area","Email","My status",""],rows,"No research faculty have been added for your state yet. Ask your coordinator.")}},
+
+ learn:{t:"Course learning"},
+
+ assignments:{t:"Assignments",search:"Search assignments…",html(){
+  return tbl(["Title","Course","Subject","Description","Deadline","Marks","Status","Result",""],asgList().map(([id,a])=>{const s=subOf(id),st=asgStatus(a,s);
+   return [T(a.title),esc(D.courses[a.course]?.title),T(D.subjects[a.subject]?.title),T(a.description),fmt(a.deadline,1),T(a.marks),badge(st),s?.status==="evaluated"?`${T(s.marks)} / ${T(a.marks)}`:"—",
+    `<button class="btn sm ${st==="evaluated"?"sec":""}" data-act="asg" data-id="${esc(id)}">${st==="evaluated"?"View":s?"Resubmit":"Submit"}</button>`]}),"No assignments for your courses yet.")}},
+
+ exams:{t:"Examinations",search:"Search exams…",html(){
+  return tbl(["Exam","Course","Duration","Questions","Total marks","Attempts","Latest",""],examList().map(([id,x])=>{
+   const at=E(D.attempts).filter(([,a])=>a.exam===id),used=at.length,max=x.attempts||1,open=at.find(([,a])=>a.status==="in-progress"&&examEnd(a,x)>now()),last=at.map(a=>a[1]).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+   const q=Qc[id];loadQs(id);
+   const lt=!last?"—":last.status==="in-progress"?(examEnd(last,x)>now()?"In progress":badge("timed out")):last.score!==undefined?`${last.score} / ${T(x.totalMarks)}`:badge("submitted");
+   return [T(x.title),esc(D.courses[x.course]?.title),`${T(x.duration)} min`,Array.isArray(q)?q.length:"…",T(x.totalMarks),`${used} / ${max}`,lt,
+    open?`<button class="btn sm" data-act="exam" data-id="${esc(id)}">Resume</button>`:`<button class="btn sm" data-act="exam" data-id="${esc(id)}" ${used>=max?"disabled":""}>Start</button>`]}),"No exams are available for your courses right now.")}},
+
+ results:{t:"Results",html(){
+  const ex=E(D.attempts).filter(([,a])=>a.score!==undefined).map(([,a])=>{const x=D.exams[a.exam]||{},p=pcn(a.score,x.totalMarks);return [esc(x.title),esc(D.courses[x.course]?.title),`${a.score} / ${T(x.totalMarks)}`,p+"%",grade(p),fmt(a.submittedAt||a.createdAt,1)]});
+  const off=V_(D.results).map(r=>{const p=pcn(r.marks,r.total);return [esc(D.exams[r.exam]?.title||"—"),esc(D.courses[r.course]?.title),`${T(r.marks)} / ${T(r.total)}`,p+"%",grade(p),badge(r.status)]});
+  const as=E(D.submissions).filter(([,s])=>s.status==="evaluated").map(([,s])=>{const a=D.assignments[s.assignment]||{},p=pcn(s.marks,a.marks);return [esc(a.title),esc(D.courses[a.course]?.title),`${T(s.marks)} / ${T(a.marks)}`,p+"%",grade(p),T(s.feedback)]});
+  const cr=enrolled().map(([,e])=>{const p=cp(e.course),xs=V_(D.results).filter(r=>r.course===e.course),av=xs.length?Math.round(xs.reduce((t,r)=>t+pcn(r.marks,r.total),0)/xs.length):null;return [esc(D.courses[e.course].title),p.pct+"%",badge(p.status),av===null?"—":av+"%",av===null?"—":grade(av)]});
+  return `<h2 class="sec" style="margin-top:0">Official exam results</h2>${tbl(["Exam","Course","Marks","Percentage","Grade","Result"],off,"No official results published yet.")}
+  <h2 class="sec">Exam attempts (auto-scored)</h2>${tbl(["Exam","Course","Score","Percentage","Grade","Submitted"],ex,"No scored attempts yet.")}
+  <h2 class="sec">Assignment marks and feedback</h2>${tbl(["Assignment","Course","Marks","Percentage","Grade","Feedback"],as,"No evaluated assignments yet.")}
+  <h2 class="sec">Course results</h2>${tbl(["Course","Progress","Status","Average exam","Grade"],cr,"No courses yet.")}`}},
+
+ certificates:{t:"Certificates",search:"Search certificates…",html(){
+  return tbl(["Certificate ID","Course","Issue date","Completion","Verification",""],E(D.certificates).map(([id,c])=>[T(c.certId),esc(D.courses[c.course]?.title),fmt(c.issueDate),badge(c.completion),badge(c.verification),`<button class="btn sm" data-act="cert" data-id="${esc(id)}">View / print</button>`]),"No certificates yet. They appear here after you complete a course and your administrator issues them.")}},
+
+ announcements:{t:"Announcements",search:"Search announcements…",html(){
+  const a=annList().filter(x=>!Q||(x.title+x.message).toLowerCase().includes(Q));
+  return a.length?a.map(x=>`<div class="pn"><div class="row2" style="margin-top:0"><h3 style="margin:0">${esc(x.title)}</h3><span>${fmt(x.createdAt)}</span></div><p style="white-space:pre-wrap">${esc(x.message)}</p><span class="bg">${x.state?"My state":"Everyone"}</span></div>`).join(""):`<div class="pn"><p class="em">No announcements.</p></div>`}},
+
+ notifications:{t:"Notifications",html(){
+  const n=allNotes();return n.length?n.map(x=>`<div class="pn"><div class="row2" style="margin-top:0"><b>${esc(x.title)}</b><span>${fmt(x.at,1)}</span></div><p style="color:var(--mu)">${esc(x.message||"")}</p></div>`).join(""):`<div class="pn"><p class="em">You have no notifications.</p></div>`}}
+};
+const NAV=["dashboard","profile","enroll","courses","research","assignments","exams","results","certificates","announcements","notifications"];
+function allNotes(){
+  const n=V_(D.notifications).filter(x=>x.audience!=="coordinators").map(x=>({title:x.title,message:x.message,at:x.createdAt||0}));
+  asgList().forEach(([id,a])=>{const s=subOf(id),d=a.deadline&&new Date(a.deadline).getTime();
+    if(!s&&d&&d>now()&&d-now()<3*864e5)n.push({title:"Assignment due soon",message:`${a.title} is due ${new Date(a.deadline).toLocaleString()}.`,at:d-3*864e5});
+    if(s?.status==="evaluated")n.push({title:"Assignment evaluated",message:`${a.title}: ${s.marks??"—"} / ${a.marks}${s.feedback?". Feedback: "+s.feedback:""}`,at:s.evaluatedAt||s.updatedAt||0})});
+  examList().forEach(([id,x])=>{if(!V_(D.attempts).some(a=>a.exam===id))n.push({title:"Exam available",message:`${x.title} (${x.duration} min) is open.`,at:x.createdAt||0})});
+  V_(D.certificates).forEach(c=>n.push({title:"Certificate issued",message:`${D.courses[c.course]?.title||"Course"} (${c.certId||""})`,at:c.createdAt||0}));
+  return n.sort((a,b)=>b.at-a.at)}
+
+/* ---------- routing & painting ---------- */
+const ready=()=>NEED.every(n=>loaded[n]);
+function nav(){$("#nav").innerHTML=NAV.map(k=>`<a href="#${k}" data-k="${k}">${VIEWS[k].t}</a>`).join("")}
+function route(){
+  const [k0,arg]=(location.hash||"#dashboard").slice(1).split("/");cur={k:VIEWS[k0]?k0:"dashboard",arg};Q="";LS={};
+  const v=VIEWS[cur.k];$("#ttl").textContent=v.t;
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===(cur.k==="learn"?"courses":cur.k)));
+  closeSide();
+  view.innerHTML=(v.search?`<div class="tb"><input id="q" type="search" placeholder="${v.search}" aria-label="Search"></div>`:"")+`<div id="body"></div>`;
+  if(v.search)$("#q").oninput=e=>{Q=e.target.value.toLowerCase();paint(1)};
+  paint(1);window.scrollTo(0,0)}
+function paint(force){
+  const body=$("#body");if(!body)return;
+  if(!ready()){body.innerHTML=`<div class="pn"><div class="sp" style="margin:20px auto"></div></div>`;return}
+  if(cur.k==="learn")return paintLearn();
+  const v=VIEWS[cur.k];if(v.static&&!force)return;
+  body.innerHTML=v.html();if(cur.k==="profile")bindProfile()}
+
+/* ---------- course learning ---------- */
+function paintLearn(){
+  const cid=cur.arg,body=$("#body"),c=D.courses[cid];
+  if(!c||!myCids().has(cid)){body.innerHTML=`<div class="pn"><p class="em">You are not enrolled in this course.</p></div>`;return}
+  if(!$("#tree")||body.dataset.c!==cid){
+    body.dataset.c=cid;
+    body.innerHTML=`<div class="row2" style="margin:0 0 12px"><h2 class="sec" style="margin:0">${esc(c.title)}</h2><a href="#courses" class="btn sec sm" style="text-decoration:none;display:inline-flex;align-items:center">← My courses</a></div><div class="ln"><div class="tr" id="tree"></div><div class="ls" id="lsn"></div></div>`;
+    const ls=lessonsOf(cid),have=D.progress[cid]?.lessons||{};
+    LS={cid,lid:ls.map(x=>x[0]).find(i=>!have[i])||ls[0]?.[0]};renderLesson()}
+  renderTree()}
+function renderTree(){
+  const cid=LS.cid,p=cp(cid),have=D.progress[cid]?.lessons||{};
+  const subs=E(D.subjects).filter(([,s])=>s.course===cid).sort((a,b)=>String(a[1].title).localeCompare(b[1].title)),mods=E(D.modules).filter(([,m])=>m.course===cid).sort(byOrder);
+  const groups=subs.map(([sid,s])=>[s.title,mods.filter(([,m])=>m.subject===sid)]);
+  const orphan=mods.filter(([,m])=>!subs.some(([sid])=>sid===m.subject));if(orphan.length)groups.push(["General",orphan]);
+  $("#tree").innerHTML=`<div class="row2" style="margin-top:0"><b>${p.done} of ${p.total} lessons</b><b>${p.pct}%</b></div>${bar(p.pct)}`+
+   (groups.length?groups.map(([t,ms])=>`<h4>${esc(t)}</h4>${ms.map(([mid,m])=>{const ls=E(D.lessons).filter(([,l])=>l.module===mid&&l.status!=="draft").sort(byOrder);return `<h5>${esc(m.title)} · ${ls.filter(([i])=>have[i]).length}/${ls.length}</h5>${ls.map(([lid,l])=>`<button data-act="lesson" data-id="${esc(lid)}" class="${lid===LS.lid?"cur":""}">${have[lid]?"✓":"○"} ${esc(l.title)}</button>`).join("")||`<p style="font-size:.82rem;color:var(--mu);padding:0 8px">No lessons yet.</p>`}`}).join("")}`).join(""):`<p class="em">No learning content has been added to this course yet.</p>`);
+  const b=$("#mk");if(b){const d=!!have[LS.lid];b.textContent=d?"✓ Completed (undo)":"Mark as completed";b.className="btn "+(d?"sec":"")}}
+function media(u){u=url(u);if(!u)return"";let m;
+  if(m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/))return `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy" title="Video"></iframe>`;
+  if(m=u.match(/vimeo\.com\/(\d+)/))return `<iframe src="https://player.vimeo.com/video/${m[1]}" allowfullscreen loading="lazy" title="Video"></iframe>`;
+  if(/\.(mp4|webm|ogg)(\?|$)/i.test(u))return `<video src="${esc(u)}" controls></video>`;
+  if(/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(u))return `<img src="${esc(u)}" alt="">`;return ""}
+const pageUrl=u=>/^(materials\/[\w.\-]+\.html|https:\/\/)/i.test(String(u||""))?u:"";
+function renderLesson(){
+  const l=D.lessons[LS.lid],box=$("#lsn");if(!l){box.innerHTML=`<p class="em">Select a lesson to begin.</p>`;return}
+  const mats=V_(D.materials).filter(m=>m.status!=="draft"&&(m.lesson===LS.lid||(m.course===LS.cid&&!m.lesson)));
+  const ids=lessonsOf(LS.cid).sort(byOrder).map(x=>x[0]),i=ids.indexOf(LS.lid);
+  box.innerHTML=`<h2>${esc(l.title)}</h2><p style="color:var(--mu)">${l.duration?"Duration: "+esc(l.duration):""}</p>${l.content?`<div class="tx">${esc(l.content)}</div>`:""}${pageUrl(l.htmlUrl)?`<div class="md"><iframe src="${esc(pageUrl(l.htmlUrl))}" title="${esc(l.title)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="lazy" style="width:100%;height:80vh;border:1px solid var(--ln);border-radius:10px;background:#fff"></iframe><a class="mt" href="${esc(pageUrl(l.htmlUrl))}" target="_blank" rel="noopener">↗ Open this unit in a full page</a></div>`:""}${l.videoUrl?`<div class="md">${media(l.videoUrl)}<a class="mt" href="${esc(url(l.videoUrl))}" target="_blank" rel="noopener">▶ Open video link</a></div>`:""}`+
+   (mats.length?`<h2 class="sec">Learning materials</h2>`+mats.map(m=>`<div class="md">${m.type==="video"||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(m.url||"")?media(m.url):""}<a class="mt" href="${esc(url(m.url))}" target="_blank" rel="noopener">${m.type==="video"?"▶":m.type==="document"?"📄":"🔗"} ${esc(m.title)}</a></div>`).join(""):"")+
+   `<div class="lf"><button class="btn" id="mk" data-act="mark"></button>${i>0?`<button class="btn sec" data-act="lesson" data-id="${esc(ids[i-1])}">← Previous</button>`:""}${i<ids.length-1?`<button class="btn sec" data-act="lesson" data-id="${esc(ids[i+1])}">Next →</button>`:""}</div>`;
+  renderTree()}
+async function mark(){
+  const {cid,lid}=LS,have={...(D.progress[cid]?.lessons||{})};if(have[lid])delete have[lid];else have[lid]=Date.now();
+  const all=lessonsOf(cid),ids=all.map(x=>x[0]),cnt=ids.filter(i=>have[i]).length,mods={};
+  E(D.modules).filter(([,m])=>m.course===cid).forEach(([mid])=>{const ml=all.filter(([,l])=>l.module===mid).map(x=>x[0]);mods[mid]={percent:pcn(ml.filter(i=>have[i]).length,ml.length)}});
+  try{await update(ref(db),{[`progress/${UID}/${cid}`]:{lessons:Object.keys(have).length?have:null,lessonsCompleted:cnt,percent:pcn(cnt,ids.length),modules:mods,lastActivity:serverTimestamp()}});toast("Progress saved.")}catch(e){toast(errMsg(e),1)}}
+
+/* ---------- profile ---------- */
+let PHOTO=null;
+function bindProfile(){
+  PHOTO=null;$("#pph").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=200;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);PHOTO=c.toDataURL("image/jpeg",.8);const p=$("#phv");p.style.backgroundImage=`url('${PHOTO}')`;p.textContent=""};im.onerror=()=>toast("That file is not a valid image.",1);im.src=URL.createObjectURL(f)};
+  $("#pf").onsubmit=async e=>{e.preventDefault();const n=$("#pnm").value.trim(),fe=$("#pe2");
+    if(!n){fe.textContent="Name is required.";fe.style.display="block";return}
+    const b=$("#psv");b.disabled=true;b.textContent="Saving…";
+    const up={[`students/${UID}/name`]:n,[`students/${UID}/phone`]:$("#pph2").value.trim(),[`students/${UID}/dob`]:$("#pdob").value,[`students/${UID}/address`]:$("#padr").value.trim(),[`students/${UID}/updatedAt`]:serverTimestamp()};
+    if(PHOTO)up[`students/${UID}/photo`]=PHOTO;
+    try{await update(ref(db),up);fe.style.display="none";toast("Profile updated.")}catch(x){fe.textContent=errMsg(x);fe.style.display="block"}finally{b.disabled=false;b.textContent="Save changes"}}}
+function header(){const n=S.name||"Student";$("#pn").textContent=n;$("#pe").textContent=S.email||"";const a=$("#avb");a.textContent=S.photo?"":n[0].toUpperCase();a.style.backgroundImage=S.photo?`url('${S.photo}')`:""}
+
+/* ---------- assignments ---------- */
+let AS=null;
+function openAsg(id){
+  const a=D.assignments[id],s=subOf(id);AS={id,s};const st=asgStatus(a,s),late=a.deadline&&new Date(a.deadline)<now();
+  $("#at").textContent=a.title;
+  $("#ai").innerHTML=`${esc(D.courses[a.course]?.title)} · Deadline ${fmt(a.deadline,1)} · ${T(a.marks)} marks<br><br>${esc(a.description||"")}${a.instructions?`<br><br><b>Instructions:</b><br>${esc(a.instructions)}`:""}${s?`<br><br><b>Your status:</b> ${esc(s.status)}${s.status==="evaluated"?` · ${T(s.marks)} / ${T(a.marks)}<br><b>Feedback:</b> ${T(s.feedback)}`:""}`:""}${late&&st!=="evaluated"?`<br><br><span class="bg r">Deadline passed${s?"":": submissions are closed"}</span>`:""}`;
+  $("#al").value=s?.link||"";$("#an").value=s?.text||"";$("#ae").style.display="none";
+  const lock=st==="evaluated"||late||a.status==="closed";["al","an","as"].forEach(i=>$("#"+i).disabled=lock);$("#as").hidden=lock;$("#asm").showModal()}
+$("#ac").onclick=()=>$("#asm").close();
+$("#af").onsubmit=async e=>{
+  e.preventDefault();const l=$("#al").value.trim(),t=$("#an").value.trim(),er=$("#ae"),fail=m=>{er.textContent=m;er.style.display="block"};
+  if(!l&&!t)return fail("Add a link or some answer text.");if(l&&!url(l))return fail("The link must start with http:// or https://");
+  const old=E(D.submissions).find(([,x])=>x.assignment===AS.id),sid=old?old[0]:`${UID}_${AS.id}`,up={};
+  const w=(k,v)=>up[`submissions/${sid}/${k}`]=v;
+  w("assignment",AS.id);w("student",UID);w("state",S.state||ST);w("link",l);w("text",t);w("status","submitted");w("updatedAt",serverTimestamp());if(!old)w("createdAt",serverTimestamp());
+  const b=$("#as");b.disabled=true;b.textContent="Submitting…";
+  try{await update(ref(db),up);$("#asm").close();toast("Assignment submitted.")}catch(x){fail(errMsg(x))}finally{b.disabled=false;b.textContent="Submit"}};
+
+/* ---------- research faculty registration ---------- */
+let RG=null;
+function openReg(fid){
+  const f=D.researchFaculty[fid],old=D.researchRegistrations[UID];if(!f)return;RG=fid;
+  $("#ri").innerHTML=`You are registering with <b>${esc(f.name)}</b>${f.department?" · "+esc(f.department):""}${f.specialization?"<br>Research area: "+esc(f.specialization):""}${old&&old.faculty!==fid?`<br><br><span class="bg">This replaces your current choice (${esc(old.facultyName||"")}).</span>`:""}`;
+  $("#rt").value=old?.faculty===fid?old.topic||"":"";$("#rn").value=old?.faculty===fid?old.notes||"":"";$("#re").style.display="none";$("#rdlg").showModal()}
+$("#rc").onclick=()=>$("#rdlg").close();
+$("#rf").onsubmit=async e=>{
+  e.preventDefault();const f=D.researchFaculty[RG],old=D.researchRegistrations[UID],er=$("#re"),b=$("#rs"),fail=m=>{er.textContent=m;er.style.display="block"};
+  if(!f)return fail("That research faculty is no longer available.");
+  if(old?.status==="approved")return fail("Your registration is already approved. Contact your coordinator to change it.");
+  const up={},w=(k,v)=>up[`researchRegistrations/${UID}/${k}`]=v;
+  w("student",UID);w("studentName",S.name||"");w("studentCode",S.studentId||"");w("studentEmail",S.email||"");w("state",S.state||ST);
+  w("faculty",RG);w("facultyName",f.name||"");w("topic",$("#rt").value.trim());w("notes",$("#rn").value.trim());w("status","pending");w("remarks",null);w("updatedAt",serverTimestamp());if(!old)w("createdAt",serverTimestamp());
+  b.disabled=true;b.textContent="Saving…";
+  try{await update(ref(db),up);$("#rdlg").close();toast("Research registration submitted.")}catch(x){fail(errMsg(x))}finally{b.disabled=false;b.textContent="Register"}};
+
+/* ---------- certificates ---------- */
+function certHtml(c){return `<div class="cert"><p style="letter-spacing:.2em;color:#777">CERTIFICATE OF COMPLETION</p><h2>${esc(D.courses[c.course]?.title||"Course")}</h2><p style="margin-top:18px">This certifies that</p><div class="nm">${esc(S.name||"")}</div><p>has successfully completed the course.</p><p style="margin-top:22px;font-size:.9rem">Certificate ID: <b>${esc(c.certId||"—")}</b> · Issued: ${fmt(c.issueDate)}<br>Verification: <b>${esc(c.verification||"pending")}</b></p></div>`}
+let CC=null;
+$("#cc").onclick=()=>$("#cdlg").close();
+$("#cp").onclick=()=>{const w=window.open("","_blank");if(!w)return toast("Allow pop-ups to print.",1);w.document.write(`<!doctype html><title>Certificate</title><style>body{margin:30px;font-family:Georgia,serif}.cert{border:8px double #43348f;padding:50px 30px;text-align:center}.cert h2{font-size:2.2rem;color:#43348f;margin:0}.nm{font-size:2rem;margin:16px 0;border-bottom:1px solid #ccc;display:inline-block;padding:0 24px}</style>${certHtml(CC)}`);w.document.close();w.focus();setTimeout(()=>w.print(),300)};
+
+/* ---------- examinations ---------- */
+async function loadQs(eid){
+  if(Qc[eid]==="loading"||Array.isArray(Qc[eid]))return Qc[eid];Qc[eid]="loading";
+  try{const s=await get(query(ref(db,"questions"),orderByChild("exam"),equalTo(eid)));Qc[eid]=E(s.val()).sort((a,b)=>(a[1].order||0)-(b[1].order||0)||a[0].localeCompare(b[0]))}catch(e){Qc[eid]=[]}
+  if(cur.k==="exams")paint();return Qc[eid]}
+let X=null;
+async function startExam(eid){
+  const ex=D.exams[eid];if(!ex||ex.status!=="published")return toast("This exam is not available.",1);
+  const at=E(D.attempts).filter(([,a])=>a.exam===eid),open=at.find(([,a])=>a.status==="in-progress"&&examEnd(a,ex)>now());
+  if(open)return openTaker(eid,open[0]);
+  if(at.length>=(ex.attempts||1))return toast("You have used all attempts for this exam.",1);
+  const qs=await loadQs(eid);if(!qs.length)return toast("This exam has no questions yet.",1);
+  if(!await ask(`Start “${ex.title}”? You have ${ex.duration} minutes for ${qs.length} questions. The timer cannot be paused.`,"Start exam"))return;
+  const id=push(ref(db,"attempts")).key;
+  try{await set(ref(db,`attempts/${id}`),{student:UID,exam:eid,state:S.state||ST,status:"in-progress",createdAt:serverTimestamp()})}catch(e){return toast(errMsg(e),1)}
+  openTaker(eid,id)}
+async function openTaker(eid,aid){
+  try{
+    const ex=D.exams[eid],qs=await loadQs(eid),ca=(await get(ref(db,`attempts/${aid}/createdAt`))).val(),ans=(await get(ref(db,`attempts/${aid}/answers`))).val()||{};
+    X={eid,aid,ex,qs,ans,i:0,end:ca+ex.duration*60000,busy:false,save:Promise.resolve()};
+  }catch(e){return toast(errMsg(e),1)}
+  $("#xt").textContent=X.ex.title;$("#xs").disabled=false;$("#xm").hidden=false;document.body.style.overflow="hidden";
+  window.onbeforeunload=()=>"Your exam is in progress.";renderX();X.t=setInterval(tick,1000);tick()}
+function renderX(){
+  const [qid,q]=X.qs[X.i],opts=["A","B","C","D"].filter(l=>q["opt"+l]);
+  $("#xq").innerHTML=`<small style="color:var(--mu)">Question ${X.i+1} of ${X.qs.length}${q.marks?` · ${esc(q.marks)} mark(s)`:""}</small><h3>${esc(q.text)}</h3>`+opts.map(l=>`<button class="op ${X.ans[qid]===l?"sel":""}" data-act="opt" data-id="${l}"><b>${l}</b>${esc(q["opt"+l])}</button>`).join("")+`<div class="fa" style="justify-content:space-between"><button class="btn sec" data-act="xp" ${X.i?"":"disabled"}>← Previous</button><button class="btn sec" data-act="xn" ${X.i<X.qs.length-1?"":"disabled"}>Next →</button></div>`;
+  $("#xn").innerHTML=`<b>Questions</b><div>${X.qs.map(([id],i)=>`<button data-act="xj" data-id="${i}" class="${X.ans[id]?"an":""} ${i===X.i?"cu":""}">${i+1}</button>`).join("")}</div>`}
+function tick(){
+  if(!X)return;const r=X.end-now();if(r<=0){$("#xtm").textContent="00:00";return submitX(true)}
+  const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);$("#xtm").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;$("#xtm").classList.toggle("low",r<60000)}
+function closeX(){clearInterval(X?.t);X=null;$("#xm").hidden=true;document.body.style.overflow="";window.onbeforeunload=null}
+async function submitX(auto){
+  if(!X||X.busy)return;const un=X.qs.filter(([id])=>!X.ans[id]).length;
+  if(!auto&&!await ask(`You answered ${X.qs.length-un} of ${X.qs.length} questions${un?` (${un} unanswered)`:""}. Submit now? You cannot change answers afterwards.`,"Submit exam"))return;
+  X.busy=true;$("#xs").disabled=true;const {eid,aid,ex,qs,ans}=X;
+  try{await X.save;await update(ref(db),{[`attempts/${aid}/status`]:"submitted",[`attempts/${aid}/submittedAt`]:serverTimestamp()});await set(ref(db,`submittedExams/${UID}/${eid}`),aid)}
+  catch(e){closeX();return note("Could not submit",errMsg(e)+" If time ran out, ask your coordinator to review this attempt.")}
+  let msg="Your answers were submitted. Your result will appear after evaluation.";
+  if(ex.autoScore!=="no"){try{const key=(await get(ref(db,`answerKeys/${eid}`))).val();if(key){let sc=0,tot=0;qs.forEach(([id,q])=>{const m=Number(q.marks)||0;tot+=m;if(key[id]&&key[id]===ans[id])sc+=m});await update(ref(db),{[`attempts/${aid}/score`]:sc,[`attempts/${aid}/autoScored`]:true});msg=`${auto?"Time is up. ":""}You scored ${sc} out of ${tot} (${pcn(sc,tot)}%).`}}catch(e){}}
+  closeX();note("Exam submitted",msg)}
+$("#xs").onclick=()=>submitX(false);
+
+/* ---------- entry test and self enrolment ---------- */
+let ET=null;
+function openEntry(cid){
+  const c=D.courses[cid];if(!c)return;
+  const qs=E(D.entryQuestions).filter(([,q])=>q.course===cid).sort((a,b)=>(a[1].order||0)-(b[1].order||0)||a[0].localeCompare(b[0]));
+  if(!qs.length)return toast("This course has no entry test questions yet.",1);
+  ET={cid,qs,ans:{},busy:false};
+  $("#et").textContent=`Entry test · ${c.title}`;
+  $("#ei").textContent=`${qs.length} multiple-choice questions. You need ${Number(c.entryPass)||50}% to pass. Answer every question, then submit.`;
+  $("#ee").style.display="none";renderEntry();$("#edlg").showModal()}
+function renderEntry(){
+  $("#eq").innerHTML=ET.qs.map(([id,q],i)=>`<div style="margin:14px 0"><b>${i+1}. ${esc(q.text)}</b>`+["A","B","C","D"].filter(l=>q["opt"+l]).map(l=>`<button type="button" class="op ${ET.ans[id]===l?"sel":""}" data-q="${esc(id)}" data-l="${l}"><b>${l}</b>${esc(q["opt"+l])}</button>`).join("")+`</div>`).join("")}
+$("#eq").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b||!ET)return;ET.ans[b.dataset.q]=b.dataset.l;const y=$("#ef").scrollTop;renderEntry();$("#ef").scrollTop=y});
+$("#ec").onclick=()=>{ET=null;$("#edlg").close()};
+$("#ef").onsubmit=async e=>{
+  e.preventDefault();if(!ET||ET.busy)return;const {cid,qs,ans}=ET,c=D.courses[cid],er=$("#ee"),b=$("#es"),fail=m=>{er.textContent=m;er.style.display="block"};
+  const un=qs.filter(([id])=>!ans[id]).length;if(un)return fail(`Please answer all questions (${un} left).`);
+  ET.busy=true;b.disabled=true;b.textContent="Checking…";
+  const key=`${UID}_${cid}`,state=S.state||ST;
+  try{
+    await set(ref(db,`entryAnswers/${key}`),{student:UID,course:cid,state,answers:ans,createdAt:serverTimestamp()});
+    const keys=(await get(ref(db,`entryKeys/${cid}`))).val()||{};
+    let sc=0;qs.forEach(([id])=>{if(keys[id]&&keys[id]===ans[id])sc++});
+    const total=qs.length,pct=Math.round(sc/total*100),need=Number(c.entryPass)||50,passed=pct>=need;
+    await set(ref(db,`entryResults/${key}`),{student:UID,course:cid,state,score:sc,total,percent:pct,needed:need,passed,result:passed?"pass":"fail",createdAt:serverTimestamp()});
+    ET=null;$("#edlg").close();
+    if(passed){if(await ask(`You scored ${sc} of ${total} (${pct}%) and passed. Enroll in “${c.title}” now?`,"Enroll now"))await enrol(cid)}
+    else note("Not passed this time",`You scored ${sc} of ${total} (${pct}%). The pass mark is ${need}%. Revise and retake the entry test whenever you are ready.`);
+  }catch(x){fail(errMsg(x))}finally{b.disabled=false;b.textContent="Submit answers";if(ET)ET.busy=false}};
+async function enrol(cid){
+  const c=D.courses[cid];if(!c)return;
+  if(V_(D.enrollments).some(e=>e.course===cid))return toast("You are already enrolled in this course.",1);
+  try{await set(ref(db,`enrollments/${UID}_${cid}`),{student:UID,course:cid,state:S.state||ST,status:"active",progress:0,selfEnrolled:true,createdAt:serverTimestamp()});
+    toast(`You are enrolled in ${c.title}.`);location.hash=`learn/${cid}`}
+  catch(x){note("Could not enroll",errMsg(x)+" Make sure you passed the entry test for this course.")}}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id,a=b.dataset.act;
+  if(a==="learn")location.hash=`learn/${id}`;
+  else if(a==="lesson"){LS.lid=id;renderLesson();$("#lsn").scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(a==="mark")mark();
+  else if(a==="asg")openAsg(id);
+  else if(a==="reg")openReg(id);
+  else if(a==="exam")startExam(id);
+  else if(a==="etest")openEntry(id);
+  else if(a==="enr"){if(await ask(`Enroll in “${D.courses[id]?.title}”?`,"Enroll now"))enrol(id)}
+  else if(a==="cert"){CC=D.certificates[id];$("#cb").innerHTML=certHtml(CC);$("#cdlg").showModal()}
+  else if(X&&a==="opt"){const qid=X.qs[X.i][0];X.ans[qid]=id;X.save=X.save.then(()=>update(ref(db),{[`attempts/${X.aid}/answers/${qid}`]:id})).catch(()=>toast("Could not save that answer. Check your connection.",1));renderX()}
+  else if(X&&a==="xp"){X.i--;renderX()}else if(X&&a==="xn"){X.i++;renderX()}else if(X&&a==="xj"){X.i=+id;renderX()}});
+const openSide=()=>{$("#side").classList.add("open");$("#scrim").classList.add("show")},closeSide=()=>{$("#side").classList.remove("open");$("#scrim").classList.remove("show")};
+$("#burger").onclick=openSide;$("#scrim").onclick=closeSide;
+const togg=id=>["bellPop","prof"].forEach(p=>$("#"+p).classList.toggle("show",p===id&&!$("#"+p).classList.contains("show")));
+$("#bell").onclick=e=>{e.stopPropagation();togg("bellPop");localStorage.setItem("lms_stu_seen_"+UID,Date.now());bell()};
+$("#avb").onclick=e=>{e.stopPropagation();togg("prof")};
+document.addEventListener("click",e=>{if(!e.target.closest(".pop"))togg()});
+function bell(){
+  const n=allNotes(),seen=+localStorage.getItem("lms_stu_seen_"+UID)||0,un=$("#bellPop").classList.contains("show")?0:n.filter(x=>x.at>seen).length;
+  $("#bd").hidden=!un;$("#bd").textContent=un;
+  $("#bellPop").innerHTML=(n.slice(0,6).map(x=>`<div class="it"><b>${esc(x.title)}</b><br>${esc(x.message||"")}<br><small style="color:var(--mu)">${fmt(x.at,1)}</small></div>`).join("")||`<div class="it">No notifications yet.</div>`)+`<button class="row" onclick="location.hash='notifications'">View all</button>`}
+$("#out").onclick=async()=>{sessionStorage.removeItem("lms_session");await signOut(auth);location.replace(LOGIN)};
+
+/* ---------- live listeners: every personal query is bound to the signed-in UID ---------- */
+let raf;const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{bell();paint()})};
+function listen(){
+  const err=n=>e=>{loaded[n]=1;toast(`Cannot read ${n}: ${errMsg(e)}`,1);refresh()};
+  onValue(ref(db,".info/serverTimeOffset"),s=>OFF=s.val()||0);
+  onValue(ref(db,`students/${UID}`),s=>{S=s.val()||S;header()});
+  ["enrollments","submissions","attempts","results","certificates","researchRegistrations"].forEach(n=>onValue(query(ref(db,n),orderByChild("student"),equalTo(UID)),s=>{D[n]=s.val()||{};loaded[n]=1;refresh()},err(n)));
+  onValue(ref(db,`progress/${UID}`),s=>{D.progress=s.val()||{};loaded.progress=1;refresh()},err("progress"));
+  ["announcements","notifications"].forEach(n=>[ST,""].forEach((v,i)=>onValue(query(ref(db,n),orderByChild("state"),equalTo(v)),s=>{part[n][i]=s.val()||{};D[n]=Object.assign({},part[n][1],part[n][0]);loaded[n]=1;refresh()},err(n))));
+  onValue(query(ref(db,"entryResults"),orderByChild("student"),equalTo(UID)),s=>{D.entryResults=s.val()||{};loaded.entryResults=1;refresh()},err("entryResults"));
+  onValue(query(ref(db,"entryQuestions"),orderByChild("course")),s=>{D.entryQuestions=s.val()||{};loaded.entryQuestions=1;refresh()},err("entryQuestions"));
+  onValue(query(ref(db,"researchFaculty"),orderByChild("state"),equalTo(ST)),s=>{D.researchFaculty=s.val()||{};loaded.researchFaculty=1;refresh()},err("researchFaculty"));
+  ["schools","courses","subjects","modules","lessons","materials","assignments","exams"].forEach(n=>onValue(ref(db,n),s=>{D[n]=s.val()||{};loaded[n]=1;refresh()},err(n)))}
+
+/* ---------- access guard ---------- */
+let started=false;
+const stop=(m,go)=>{$("#bootMsg").textContent=m;setTimeout(go,1800)};
+onAuthStateChanged(auth,async u=>{
+  if(!u){location.replace(LOGIN);return}
+  if(started)return;
+  try{
+    const rs=await get(ref(db,`users/${u.uid}/role`)),role=rs.exists()?String(rs.val()).toLowerCase():null;
+    if(role!=="student")return stop("Access denied. This area is for students only. Redirecting…",async()=>{if(PORTALS[role])location.replace(PORTALS[role]);else{await signOut(auth);location.replace(LOGIN)}});
+    const us=(await get(ref(db,`users/${u.uid}`))).val()||{};
+    if(us.status==="inactive")return stop("Your account is inactive. Contact your administrator.",async()=>{await signOut(auth);location.replace(LOGIN)});
+    UID=u.uid;ST=us.state||"";
+    const ps=await get(ref(db,`students/${UID}`));S=ps.val()||{name:us.name,email:us.email,state:ST};
+    if(!ps.exists())toast("Your student record has not been set up yet. Some pages will be empty.",1);
+    try{const g=(await get(ref(db,"settings/grading"))).val();GR=V_(g).map(x=>({min:+x.min,grade:x.grade})).sort((a,b)=>b.min-a.min)}catch(e){}
+    try{STN=(await get(ref(db,`states/${ST}`))).val()?.name||ST||"—"}catch(e){STN=ST||"—"}
+    started=true;header();nav();listen();window.addEventListener("hashchange",route);route();$("#boot").hidden=true;
+  }catch(e){$("#bootMsg").textContent="Could not verify access: "+errMsg(e)}
+});
+</script>
+</body>
+</html>

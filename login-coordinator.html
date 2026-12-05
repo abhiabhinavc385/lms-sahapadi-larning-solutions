@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.jpg">
+<title>Coordinator sign in · Sahapaati-The Learning Solutions LLP</title>
+<meta name="description" content="Coordinator sign in for the Sahapaati-The Learning Solutions LLP Learning Management System.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d3b3a; --ink-2:#14615f; --chalk:#f4f6fb; --paper:#ffffff;
+  --saffron:#f2b134; --saffron-d:#c98a0a; --text:#1c2033; --muted:#5d6480;
+  --line:#d9deec; --ok:#157347; --ok-bg:#e6f4ec; --err:#b3261e; --err-bg:#fdecea;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --chalk:#0f1226; --paper:#181c3a; --text:#eceefa; --muted:#a3a9c8; --line:#2d3260;
+    --ok:#6fd49b; --ok-bg:#12301f; --err:#ff9a92; --err-bg:#3a1714;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--text);background:var(--chalk);line-height:1.55;-webkit-font-smoothing:antialiased}
+.shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100%}
+
+/* Brand panel */
+.brand{position:relative;background:var(--ink);color:#fff;padding:48px clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden}
+.brand::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(160deg,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 75%)}
+.brand>*{position:relative}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:1.35rem}
+.logo .lg{width:56px;height:56px;flex:none;border-radius:12px;background:#fff;padding:3px;object-fit:contain}
+.logo small{display:block;font-family:var(--body);font-weight:400;font-size:.78rem;color:#b9bfe6;margin-top:-2px}
+.pitch h1{font-family:var(--head);font-weight:700;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.08;letter-spacing:-.02em;max-width:15ch}
+.pitch p{margin-top:18px;max-width:46ch;color:#c9cef0;font-size:1.05rem}
+.ledger{list-style:none;padding:0;margin-top:34px;max-width:46ch;border-top:2px solid var(--saffron)}
+.ledger li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.95rem}
+.ledger b{font-weight:600}
+.ledger span{color:#aab1de;text-align:right}
+.brand footer{font-size:.82rem;color:#99a0d0}
+
+/* Sign-in panel */
+.panel{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.card{width:100%;max-width:420px}
+.card h2{font-family:var(--head);font-size:1.9rem;letter-spacing:-.01em}
+.card .sub{color:var(--muted);margin:6px 0 26px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.control{position:relative}
+input[type=email],input[type=password],input[type=text]{width:100%;height:48px;padding:0 14px;font:inherit;color:var(--text);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;transition:border-color .15s,box-shadow .15s}
+input:focus-visible{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(35,39,122,.22)}
+.control input{padding-right:78px}
+.toggle{position:absolute;right:6px;top:6px;height:36px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);font:600 .85rem var(--body);cursor:pointer}
+.toggle:hover{background:rgba(35,39,122,.08)}
+.toggle:focus-visible,.link:focus-visible,.check input:focus-visible,.btn:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toggle{color:var(--saffron)}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-4px 0 22px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--ink-2)}
+a.link{font-weight:600}
+.link{background:none;border:0;padding:0;font:600 .92rem var(--body);color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .link{color:var(--saffron)}}
+.btn{width:100%;height:50px;border:0;border-radius:8px;background:var(--saffron);color:#1a1500;font:700 1rem var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .05s}
+.btn:hover:not(:disabled){background:#f6bf55}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.spinner{width:18px;height:18px;border:3px solid rgba(26,21,0,.25);border-top-color:#1a1500;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg{display:none;padding:12px 14px;border-radius:8px;font-size:.92rem;margin-bottom:18px;border:1px solid transparent}
+.msg.show{display:block}
+.msg.error{background:var(--err-bg);color:var(--err);border-color:currentColor}
+.msg.success{background:var(--ok-bg);color:var(--ok);border-color:currentColor}
+.help{margin-top:26px;font-size:.88rem;color:var(--muted)}
+
+/* Session check overlay */
+.boot{position:fixed;inset:0;z-index:10;background:var(--chalk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted)}
+.boot[hidden]{display:none}
+.boot .spinner{display:block;width:34px;height:34px;border-color:var(--line);border-top-color:var(--ink-2)}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .brand{padding:28px 24px 32px;gap:22px}
+  .pitch h1{font-size:2rem;max-width:none}
+  .ledger,.brand footer{display:none}
+  .panel{align-items:flex-start;padding:28px 20px 48px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1.5s!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="spinner" aria-hidden="true"></div>
+  <span>Checking your session…</span>
+</div>
+
+<div class="shell">
+  <section class="brand">
+    <div class="logo">
+      <img src="assets/logo.jpg" alt="Sahapaati-The Learning Solutions LLP logo" class="lg">
+      <div>Sahapaati-The Learning Solutions LLP<small>Learning Management System · Coordinator</small></div>
+    </div>
+
+    <div class="pitch">
+      <h1>Look after your state, students and research faculty.</h1>
+      <p>Add research faculty, review student research registrations, follow progress and post announcements for your state.</p>
+      <ul class="ledger"><li><b>Research faculty</b><span>Add and manage</span></li><li><b>Research registrations</b><span>Review student requests</span></li><li><b>Students and progress</b><span>Track your state</span></li></ul>
+    </div>
+
+    <footer>&copy; <span id="year"></span> Sahapaati-The Learning Solutions LLP. Use the email address registered for you.</footer>
+  </section>
+
+  <main class="panel">
+    <div class="card">
+      <h2>Coordinator sign in</h2>
+      <p class="sub">Enter your account details to open the coordinator portal.</p>
+
+      <div id="message" class="msg" role="alert" aria-live="assertive"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="control">
+            <input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" class="toggle" id="toggle" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="check" for="remember" style="margin:0;font-weight:400">
+            <input id="remember" type="checkbox" checked> Keep me signed in
+          </label>
+          <button type="button" class="link" id="forgot">Forgot password?</button>
+        </div>
+
+        <button class="btn" id="submit" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="submitLabel">Sign in</span>
+        </button>
+      </form>
+
+      <p class="help">Accounts are created for you by your administrator. If you cannot sign in, ask them to check your account.</p>
+      <p class="help" style="margin-top:14px">Not a coordinator? Use another login: <a class="link" href="login-admin.html">Administrator</a> · <a class="link" href="login-student.html">Student</a> · <a class="link" href="login-faculty.html">Research Faculty</a> · <a class="link" href="index.html">All logins</a></p>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  setPersistence, browserLocalPersistence, browserSessionPersistence,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD6lODBBgQ7BcPTZROiahPVCAClvk_vX7U",
+  authDomain: "lms-187f0.firebaseapp.com",
+  databaseURL: "https://lms-187f0-default-rtdb.firebaseio.com",
+  projectId: "lms-187f0",
+  storageBucket: "lms-187f0.firebasestorage.app",
+  messagingSenderId: "50010372847",
+  appId: "1:50010372847:web:8c9817b9bbb77d7aeff91a",
+  measurementId: "G-60S78E401S"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const ROLE = "coordinator", ROLE_LABEL = "Coordinator", PORTAL = "coordinator.html";
+const SESSION_KEY = "lms_session";
+
+const $ = (id) => document.getElementById(id);
+const form = $("loginForm"), emailEl = $("email"), passEl = $("password");
+const submitBtn = $("submit"), submitLabel = $("submitLabel"), msgEl = $("message");
+const boot = $("boot");
+$("year").textContent = new Date().getFullYear();
+
+let busy = false;        // a sign-in or role lookup is running
+let redirecting = false; // a redirect has started
+
+/* ---------- UI helpers ---------- */
+function showMessage(type, text) {
+  msgEl.className = "msg show " + type;
+  msgEl.textContent = text;
+}
+function clearMessage() { msgEl.className = "msg"; msgEl.textContent = ""; }
+function setLoading(on, label) {
+  busy = on;
+  submitBtn.disabled = on;
+  submitBtn.classList.toggle("loading", on);
+  submitLabel.textContent = on ? (label || "Signing in…") : "Sign in";
+  $("forgot").disabled = on;
+}
+function showForm() { boot.hidden = true; }
+
+function friendlyError(err) {
+  switch (err && err.code) {
+    case "auth/invalid-email": return "That email address is not valid. Check it and try again.";
+    case "auth/user-disabled": return "This account has been disabled. Contact your administrator.";
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+    case "auth/invalid-login-credentials": return "Email or password is incorrect. Check both and try again.";
+    case "auth/too-many-requests": return "Too many attempts. Wait a few minutes or reset your password.";
+    case "auth/network-request-failed": return "Cannot reach the server. Check your internet connection and try again.";
+    case "PERMISSION_DENIED":
+    case "database/permission-denied": return "Your account is not allowed to read its profile. Contact your administrator.";
+    default: return "Something went wrong. Please try again.";
+  }
+}
+
+/* ---------- Role lookup and redirect ---------- */
+async function fetchProfile(user) {
+  const roleSnap = await get(ref(db, `users/${user.uid}/role`));
+  const role = roleSnap.exists() ? String(roleSnap.val()).trim().toLowerCase() : null;
+  let state = null;
+
+  if (role === "coordinator" || role === "faculty") {
+    // Assigned state: try the common field names on the user record, then the coordinators node.
+    const userSnap = await get(ref(db, `users/${user.uid}`));
+    const u = userSnap.exists() ? userSnap.val() : {};
+    state = u.assignedState ?? u.assignedStateId ?? u.state ?? u.stateId ?? null;
+    if (state === null) {
+      try {
+        const cSnap = await get(ref(db, `coordinators/${user.uid}`));
+        if (cSnap.exists()) {
+          const c = cSnap.val();
+          state = c.assignedState ?? c.assignedStateId ?? c.state ?? c.stateId ?? null;
+        }
+      } catch (_) { /* coordinators node may not be readable; ignore */ }
+    }
+  }
+  return { role, state };
+}
+
+async function routeUser(user) {
+  if (redirecting) return;
+  try {
+    const { role, state } = await fetchProfile(user);
+
+    if (role !== ROLE) {
+      await signOut(auth);
+      clearSession();
+      showForm(); setLoading(false);
+      passEl.value = "";
+      const names = { admin: "administrator", coordinator: "coordinator", student: "student", faculty: "research faculty" };
+      showMessage("error", role
+        ? (names[role]
+            ? `This is a ${names[role]} account, not a ${ROLE_LABEL.toLowerCase()} account. Please use the ${names[role]} login page.`
+            : `Your account role "${role}" is not recognised. Contact your administrator.`)
+        : "No role is assigned to this account yet. Contact your administrator.");
+      return;
+    }
+
+    redirecting = true;
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      uid: user.uid, email: user.email, role, state, at: Date.now()
+    }));
+    showForm();
+    showMessage("success", "Signed in. Opening your portal…");
+    setLoading(true, "Redirecting…");
+    window.location.replace(PORTAL);
+  } catch (err) {
+    console.error("Role lookup failed:", err);
+    try { await signOut(auth); } catch (_) {}
+    clearSession();
+    showForm(); setLoading(false);
+    showMessage("error", friendlyError({ code: err && err.code === "PERMISSION_DENIED" ? "PERMISSION_DENIED" : (err && err.message && /permission/i.test(err.message) ? "PERMISSION_DENIED" : err && err.code) }));
+  }
+}
+
+function clearSession() {
+  sessionStorage.removeItem(SESSION_KEY);
+}
+
+/* ---------- Logout via ?logout=1 (portals can link here) ---------- */
+const params = new URLSearchParams(window.location.search);
+const wantsLogout = params.get("logout") === "1";
+
+if (wantsLogout) {
+  signOut(auth).catch(() => {}).finally(() => {
+    clearSession();
+    history.replaceState(null, "", window.location.pathname);
+    showForm();
+    showMessage("success", "You have been signed out.");
+  });
+}
+
+/* ---------- Existing session check ---------- */
+onAuthStateChanged(auth, (user) => {
+  if (wantsLogout) return;
+  if (user) {
+    if (!busy) routeUser(user);   // a manual sign-in handles its own routing
+  } else {
+    clearSession();
+    if (!redirecting) showForm();
+  }
+});
+
+/* ---------- Sign in ---------- */
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (busy) return;
+  clearMessage();
+
+  const email = emailEl.value.trim();
+  const password = passEl.value;
+  if (!email || !password) {
+    showMessage("error", "Enter both your email and password.");
+    (email ? passEl : emailEl).focus();
+    return;
+  }
+
+  setLoading(true);
+  try {
+    await setPersistence(auth, $("remember").checked ? browserLocalPersistence : browserSessionPersistence);
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    setLoading(true, "Checking your role…");
+    await routeUser(cred.user);
+  } catch (err) {
+    console.error("Sign-in failed:", err);
+    setLoading(false);
+    passEl.value = "";
+    showMessage("error", friendlyError(err));
+    passEl.focus();
+  }
+});
+
+/* ---------- Forgot password ---------- */
+$("forgot").addEventListener("click", async () => {
+  clearMessage();
+  const email = emailEl.value.trim();
+  if (!email) {
+    showMessage("error", "Type your email address above first, then select Forgot password.");
+    emailEl.focus();
+    return;
+  }
+  setLoading(true, "Sending link…");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage("success", `If an account exists for ${email}, a password reset link is on its way. Check your inbox and spam folder.`);
+  } catch (err) {
+    console.error("Reset failed:", err);
+    showMessage("error", friendlyError(err));
+  } finally {
+    setLoading(false);
+  }
+});
+
+/* ---------- Show / hide password ---------- */
+$("toggle").addEventListener("click", (e) => {
+  const showing = passEl.type === "text";
+  passEl.type = showing ? "password" : "text";
+  e.currentTarget.textContent = showing ? "Show" : "Hide";
+  e.currentTarget.setAttribute("aria-pressed", String(!showing));
+});
+
+/* Clear stale errors while typing */
+[emailEl, passEl].forEach((el) => el.addEventListener("input", () => {
+  if (msgEl.classList.contains("error")) clearMessage();
+}));
+</script>
+</body>
+</html>

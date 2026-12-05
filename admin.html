@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.jpg">
+<title>Admin · Sahapaati-The Learning Solutions LLP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16194d;--ink2:#23277a;--sf:#f2b134;--bg:#f2f4fa;--card:#fff;--tx:#1c2033;--mu:#5d6480;--ln:#dde1ee;--ok:#157347;--okb:#e6f4ec;--er:#b3261e;--erb:#fdecea;--wa:#8a5a00;--wab:#fff3d6;
+--h:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--b:"Public Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--b);background:var(--bg);color:var(--tx);line-height:1.5;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+.boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mu)}
+.boot[hidden]{display:none}
+.sp{width:30px;height:30px;border:3px solid var(--ln);border-top-color:var(--ink2);border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+aside{position:fixed;inset:0 auto 0 0;width:250px;background:var(--ink);color:#fff;display:flex;flex-direction:column;z-index:40;transition:transform .2s}
+.brand{padding:18px 20px;font:700 1.25rem var(--h);display:flex;gap:10px;align-items:center}
+.brand i{width:30px;height:30px;border-radius:8px;background:var(--sf);display:grid;place-items:center;color:var(--ink);font-style:normal;font-size:.95rem}
+nav{overflow-y:auto;padding:0 10px 20px;flex:1}
+nav h6{font:500 .78rem var(--b);color:#9ba2d4;margin:16px 10px 4px}
+nav a{display:block;padding:8px 12px;border-radius:7px;color:#d6daf7;text-decoration:none;font-size:.93rem;border-left:3px solid transparent}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.on{background:rgba(255,255,255,.12);color:#fff;border-left-color:var(--sf);font-weight:600}
+.scrim{display:none;position:fixed;inset:0;background:rgba(10,12,40,.5);z-index:30}
+header{position:sticky;top:0;z-index:20;margin-left:250px;height:60px;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 24px}
+header h1{font:700 1.2rem var(--h);flex:1}
+.ib{position:relative;border:1px solid var(--ln);background:var(--card);border-radius:8px;height:38px;min-width:38px;padding:0 10px;cursor:pointer}
+#burger{display:none}
+.bd{position:absolute;top:-6px;right:-6px;background:var(--er);color:#fff;font-size:.7rem;border-radius:9px;padding:0 5px;min-width:18px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink2);color:#fff;border:0;font-weight:700;cursor:pointer}
+.pop{position:absolute;right:0;top:46px;width:min(320px,86vw);background:var(--card);border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px rgba(20,24,80,.15);padding:8px;display:none;z-index:50}
+.pop.show{display:block}.pop .it{padding:8px;border-bottom:1px solid var(--ln);font-size:.88rem}.pop .it:last-child{border:0}
+.pop button.row{width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px;cursor:pointer}
+.pop button.row:hover{background:var(--bg)}
+.wr{position:relative}
+main{margin-left:250px;padding:24px;max-width:1500px}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.k{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px;border-top:3px solid var(--sf)}
+.k b{display:block;font:700 1.9rem var(--h);color:var(--ink2)}.k span{color:var(--mu);font-size:.88rem}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pn{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px}
+.pn h3{font:700 1.05rem var(--h);margin-bottom:12px}
+.br{display:grid;grid-template-columns:minmax(80px,1.1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;font-size:.86rem}
+.br div{background:var(--bg);border-radius:5px;height:10px;overflow:hidden}.br div i{display:block;height:100%;background:var(--ink2)}
+.br span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.tb input,.tb select{height:40px;border:1.5px solid var(--ln);border-radius:8px;padding:0 12px;background:var(--card)}
+.tb input{flex:1;min-width:180px}
+.btn{height:40px;padding:0 16px;border-radius:8px;border:0;background:var(--ink2);color:#fff;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--ink2);border:1.5px solid var(--ln)}.btn.dg{background:var(--er)}
+.btn:disabled{opacity:.6;cursor:wait}
+.tw{background:var(--card);border:1px solid var(--ln);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+th{background:#f8f9fd;font-weight:600;color:var(--mu)}
+td.ac{display:flex;gap:6px}td.ac button{border:1px solid var(--ln);background:var(--card);border-radius:6px;padding:3px 9px;cursor:pointer;font-size:.82rem}
+td.ac button.d{color:var(--er)}
+.em{padding:34px;text-align:center;color:var(--mu)}
+.bg{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.8rem;font-weight:600;background:var(--wab);color:var(--wa)}
+.bg.g{background:var(--okb);color:var(--ok)}.bg.r{background:var(--erb);color:var(--er)}
+.pg{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:12px;color:var(--mu);font-size:.88rem}
+dialog{border:0;border-radius:12px;padding:0;width:min(640px,94vw);box-shadow:0 20px 60px rgba(10,12,50,.35)}
+dialog::backdrop{background:rgba(10,12,40,.5)}
+dialog form{padding:22px;max-height:90vh;overflow:auto}
+dialog h2{font:700 1.25rem var(--h);margin-bottom:14px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}
+.fg label{display:block;font-weight:600;font-size:.86rem;margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;border:1.5px solid var(--ln);border-radius:8px;padding:9px 11px;background:#fff}
+.fg textarea{min-height:84px;resize:vertical}
+.fe{background:var(--erb);color:var(--er);padding:9px 12px;border-radius:8px;margin-top:12px;display:none;font-size:.9rem}
+.fa{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:grid;gap:8px}
+#toast div{background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast div.e{background:var(--er)}
+@media(max-width:900px){aside{transform:translateX(-100%)}aside.open{transform:none}.scrim.show{display:block}header,main{margin-left:0}#burger{display:block}main{padding:16px}header{padding:0 14px}.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:2s!important;transition:none!important}}
+.brand img{width:40px;height:40px;flex:none;border-radius:9px;background:#fff;padding:2px;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="boot" id="boot"><div class="sp"></div><span id="bootMsg">Checking your access…</span></div>
+<div class="scrim" id="scrim"></div>
+<aside id="side"><div class="brand"><img src="assets/logo.jpg" alt="Sahapaati-The Learning Solutions LLP logo"><span>Sahapaati-The Learning Solutions LLP<small style="display:block;font:500 .8rem var(--b);color:var(--sf)">Admin</small></span></div><nav id="nav"></nav></aside>
+<header>
+  <button class="ib" id="burger" aria-label="Open menu">☰</button>
+  <h1 id="ttl">Dashboard</h1>
+  <div class="wr"><button class="ib" id="bell" aria-label="Notifications">🔔<span class="bd" id="bd" hidden>0</span></button><div class="pop" id="bellPop"></div></div>
+  <div class="wr"><button class="av" id="avb" aria-label="Profile">A</button>
+    <div class="pop" id="prof"><div class="it"><b id="pn">Admin</b><br><span id="pe" style="color:var(--mu)"></span></div><button class="row" id="out">Log out</button></div></div>
+</header>
+<main id="view"></main>
+
+<dialog id="dlg"><form id="f" novalidate><h2 id="dt"></h2><div class="fg" id="fg"></div><div class="fe" id="fe" role="alert"></div>
+  <div class="fa"><button type="button" class="btn sec" id="fc">Cancel</button><button class="btn" id="fs">Save</button></div></form></dialog>
+<dialog id="ask"><form method="dialog"><h2>Please confirm</h2><p id="askMsg"></p><div class="fa"><button value="cancel" class="btn sec">Cancel</button><button value="ok" class="btn dg" id="askOk">Delete</button></div></form></dialog>
+<div id="toast" aria-live="polite"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,get,onValue,push,update,remove,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const cfg={apiKey:"AIzaSyD6lODBBgQ7BcPTZROiahPVCAClvk_vX7U",authDomain:"lms-187f0.firebaseapp.com",databaseURL:"https://lms-187f0-default-rtdb.firebaseio.com",projectId:"lms-187f0",storageBucket:"lms-187f0.firebasestorage.app",messagingSenderId:"50010372847",appId:"1:50010372847:web:8c9817b9bbb77d7aeff91a",measurementId:"G-60S78E401S"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
+const secAuth=getAuth(initializeApp(cfg,"secondary")); // creates accounts without logging the admin out
+const PORTALS={coordinator:"coordinator.html",student:"student.html",faculty:"faculty.html"};
+const LOGIN="login-admin.html";
+
+/* ---------- schema: field = [key,label,type,options,required]; types t e p n a s r d dt u w ---------- */
+const ST=["active","inactive"],DR=["draft","published","closed"];
+const M={
+ states:{t:"States",node:"states",l:"name",f:[["name","State name","t",0,1],["code","Code","t"],["status","Status","s",ST,1]],c:["name","code","status","createdAt"]},
+ coordinators:{t:"Coordinators",node:"coordinators",user:"coordinator",l:"name",f:[["name","Name","t",0,1],["email","Email","e",0,1],["phone","Phone","p"],["state","Assigned state","r","states",1],["status","Status","s",ST,1],["password","Temporary password (min 6)","w",0,1]],c:["name","email","phone","state","status","id","createdAt"]},
+ students:{t:"Students",node:"students",user:"student",l:"name",dl:"Registered",f:[["name","Name","t",0,1],["email","Email","e",0,1],["phone","Phone","p"],["studentId","Student ID (auto if blank)","t"],["state","State","r","states",1],["course","Course","r","courses"],["status","Status","s",["active","inactive","graduated"],1],["password","Temporary password (min 6)","w",0,1]],c:["name","email","phone","studentId","state","course","status","createdAt"],
+  pre:v=>{if(!v.studentId)v.studentId="STU"+Date.now().toString().slice(-6)}},
+ researchFaculty:{t:"Research faculty",node:"researchFaculty",user:"faculty",l:"name",f:[["name","Name","t",0,1],["email","Email","e",0,1],["phone","Phone","p"],["state","State","r","states",1],["department","Department","t"],["specialization","Research area / specialization","t"],["status","Status","s",ST,1],["password","Temporary password (min 6)","w",0,1]],c:["name","email","phone","department","specialization","state","status","createdAt"]},
+ researchRegistrations:{t:"Research registrations",node:"researchRegistrations",l:"studentName",dl:"Registered",key:v=>v.student,f:[["student","Student","r","students",1],["faculty","Research faculty","r","researchFaculty",1],["topic","Research topic / area","t"],["status","Status","s",["pending","approved","rejected"],1],["remarks","Remarks","a"]],c:["student","faculty","topic","status","remarks","createdAt"],
+  pre:(v,id)=>{if(!id&&D.researchRegistrations[v.student])return "This student already has a research registration. Edit that one instead.";
+   const st=D.students[v.student],fa=D.researchFaculty[v.faculty];v.studentName=st?.name||"";v.studentCode=st?.studentId||"";v.studentEmail=st?.email||"";v.facultyName=fa?.name||"";if(fa?.state&&!st?.state)v.state=fa.state;return 0}},
+ schools:{t:"Schools & divisions",node:"schools",l:"name",f:[["name","School / division name","t",0,1],["kind","Type","s",["School","Division"],1],["tagline","Tagline","a"],["order","Display order","n"],["status","Status","s",ST,1]],c:["name","kind","order","status","createdAt"]},
+ courses:{t:"Courses",node:"courses",l:"title",f:[["school","School / division","r","schools",1],["title","Course title","t",0,1],["code","Code","t"],["duration","Duration (e.g. 8 weeks)","t",0,1],["instructor","Instructor","t"],["status","Status","s",["draft","active","inactive"],1],["entryTest","Entry MCQ test before enrolment","s",["required","none"],1],["entryPass","Entry test pass mark (%)","n"],["description","Description","a"]],c:["title","school","code","duration","entryTest","status","createdAt"],
+  pre:v=>{if(v.entryPass===""||v.entryPass===undefined)v.entryPass=50;if(v.entryPass>100)return "Pass mark cannot be above 100%.";return 0}},
+ subjects:{t:"Subjects",node:"subjects",l:"title",f:[["course","Course","r","courses",1],["title","Subject title","t",0,1],["description","Description","a"]],c:["title","course","createdAt"]},
+ modules:{t:"Modules",node:"modules",l:"title",f:[["course","Course","r","courses",1],["subject","Subject","r","subjects",1,"course"],["title","Module title","t",0,1],["order","Order","n"]],c:["title","subject","course","order"]},
+ lessons:{t:"Lessons",node:"lessons",l:"title",pre:v=>{const mo=D.modules[v.module]||{};v.course=mo.course||"";v.subject=mo.subject||"";return 0},f:[["course","Course","r","courses",1],["module","Module","r","modules",1,"course"],["title","Lesson title","t",0,1],["htmlUrl","Learning material page (e.g. materials/unit-01-….html or https://…)","t"],["duration","Duration","t"],["videoUrl","Video link","u"],["order","Order","n"],["status","Status","s",["draft","published"],1],["content","Lesson content","a"]],c:["title","course","module","duration","videoUrl","status"]},
+ materials:{t:"Learning materials",node:"materials",l:"title",f:[["course","Course","r","courses",1],["lesson","Lesson","r","lessons",0,"course"],["title","Title","t",0,1],["type","Type","s",["video","document","link"],1],["url","Link","u",0,1],["status","Status","s",["draft","published"],1]],c:["title","type","course","lesson","url","status"]},
+ enrollments:{t:"Enrollments",node:"enrollments",l:"course",dl:"Enrolled",f:[["student","Student","r","students",1],["course","Course","r","courses",1],["status","Status","s",["active","completed","pending","dropped"],1],["progress","Progress %","n"]],c:["student","course","status","progress","createdAt"],
+  pre:(v,id)=>Object.entries(D.enrollments).some(([k,e])=>k!==id&&e.student===v.student&&e.course===v.course)?"This student is already enrolled in that course.":0},
+ assignments:{t:"Assignments",node:"assignments",l:"title",f:[["course","Course","r","courses",1],["subject","Subject","r","subjects",0,"course"],["title","Title","t",0,1],["description","Description","a"],["instructions","Instructions","a"],["deadline","Deadline","dt",0,1],["marks","Marks","n",0,1],["status","Status","s",DR,1]],c:["title","course","subject","deadline","marks","status"]},
+ submissions:{t:"Submissions",node:"submissions",l:"assignment",nc:1,ef:["marks","feedback","status"],f:[["assignment","Assignment","r","assignments"],["student","Student","r","students"],["link","Submission link","u"],["marks","Marks awarded","n"],["feedback","Feedback","a"],["status","Evaluation","s",["submitted","evaluated"],1]],c:["assignment","student","link","marks","status","createdAt"],dl:"Submitted",
+  pre:(v,id)=>{const a=D.assignments[D.submissions[id]?.assignment];return a&&v.marks>a.marks?`Marks cannot exceed ${a.marks}.`:0}},
+ exams:{t:"Exams",node:"exams",l:"title",f:[["course","Course","r","courses",1],["title","Exam title","t",0,1],["duration","Duration (minutes)","n",0,1],["attempts","Attempts allowed","n",0,1],["totalMarks","Total marks","n",0,1],["passMarks","Pass marks","n",0,1],["autoScore","Auto-scoring","s",["yes","no"],1],["status","Status","s",DR,1]],c:["title","course","duration","attempts","totalMarks","passMarks","status"],
+  pre:v=>v.passMarks>v.totalMarks?"Pass marks cannot exceed total marks.":0},
+ questions:{t:"Questions",node:"questions",l:"text",f:[["exam","Exam","r","exams",1],["text","Question","a",0,1],["optA","Option A","t",0,1],["optB","Option B","t",0,1],["optC","Option C","t"],["optD","Option D","t"],["correct","Correct answer","s",["A","B","C","D"],1],["marks","Marks","n",0,1]],c:["text","exam","correct","marks"],
+  post:(v,id)=>{const ids=new Set(Object.keys(D.questions).filter(k=>D.questions[k].exam===v.exam));ids.add(id);return update(ref(db),{[`examQuestions/${v.exam}/${id}`]:{text:v.text,optA:v.optA,optB:v.optB,optC:v.optC||"",optD:v.optD||"",marks:v.marks},[`exams/${v.exam}/questionCount`]:ids.size})}},
+ attempts:{t:"Exam attempts",node:"attempts",l:"exam",nc:1,ro:1,dl:"Attempted",f:[["student","Student","r","students"],["exam","Exam","r","exams"],["score","Score","n"],["status","Status","s",["in-progress","submitted"]]],c:["student","exam","score","status","createdAt"]},
+ results:{t:"Results",node:"results",l:"student",f:[["student","Student","r","students",1],["course","Course","r","courses",1],["exam","Exam","r","exams"],["marks","Marks obtained","n",0,1],["total","Total marks","n",0,1],["status","Result","s",["pass","fail","pending"],1]],c:["student","course","exam","marks","total","status","createdAt"]},
+ certificates:{t:"Certificates",node:"certificates",l:"certId",dl:"Created",f:[["certId","Certificate ID (auto if blank)","t"],["student","Student","r","students",1],["course","Course","r","courses",1],["issueDate","Issue date","d",0,1],["completion","Completion status","s",["completed","in-progress"],1],["verification","Verification","s",["pending","verified","revoked"],1]],c:["certId","student","course","issueDate","completion","verification"],
+  pre:v=>{if(!v.certId)v.certId="CERT-"+Math.random().toString(36).slice(2,8).toUpperCase();
+   if(v.completion==="completed"&&!Object.values(D.enrollments).some(e=>e.student===v.student&&e.course===v.course&&e.status==="completed"))return "Not eligible: this student has no completed enrollment for that course."}},
+ entryQuestions:{t:"Entry test questions",node:"entryQuestions",l:"text",keyNode:"entryKeys",par:"course",f:[["course","Course","r","courses",1],["text","Question","a",0,1],["optA","Option A","t",0,1],["optB","Option B","t",0,1],["optC","Option C","t"],["optD","Option D","t"],["correct","Correct answer","s",["A","B","C","D"],1]],c:["text","course","correct"]},
+ entryResults:{t:"Entry test results",node:"entryResults",l:"student",nc:1,ro:1,dl:"Attempted",f:[["student","Student","r","students"],["course","Course","r","courses"],["score","Score","n"],["total","Out of","n"],["percent","Percent","n"],["result","Result","s",["pass","fail"]]],c:["student","course","score","total","percent","result","createdAt"]},
+ announcements:{t:"Announcements",node:"announcements",l:"title",f:[["title","Title","t",0,1],["audience","Audience","s",["all","state","coordinators","students"],1],["state","State (when audience is state)","r","states"],["message","Message","a",0,1]],c:["title","audience","state","createdAt"],
+  pre:v=>v.audience==="state"&&!v.state?"Choose a state for a state-specific announcement.":0,
+  post:(v,id,isNew)=>isNew&&push(ref(db,"notifications"),{title:v.title,message:v.message,type:"info",audience:v.audience,state:v.state||"",createdAt:serverTimestamp()})},
+ notifications:{t:"Notifications",node:"notifications",l:"title",f:[["title","Title","t",0,1],["type","Type","s",["info","success","warning"],1],["state","State (blank = everyone)","r","states"],["message","Message","a",0,1]],c:["title","type","message","createdAt"]},
+ logs:{t:"Activity logs",node:"activityLogs",l:"target",nc:1,ro:1,nd:1,dl:"When",f:[["action","Action","t"],["module","Module","t"],["target","Item","t"],["actorName","By","t"],["role","Role","t"]],c:["action","module","target","actorName","role","createdAt"]}
+};
+const NAV=[["Overview",["dashboard"]],["People",["states","coordinators","students"]],["Research",["researchFaculty","researchRegistrations"]],["Learning",["catalog","schools","courses","subjects","modules","lessons","materials","enrollments"]],["Assessment",["assignments","submissions","exams","questions","entryQuestions","entryResults","attempts","results","certificates"]],["Communication",["announcements","notifications"]],["Insights",["reports","logs"]]];
+const TITLES={dashboard:"Dashboard",reports:"Reports",catalog:"Course catalog"};
+const LBL={schools:"name",states:"name",researchFaculty:"name",coordinators:"name",students:"name",courses:"title",subjects:"title",modules:"title",lessons:"title",exams:"title",assignments:"title",materials:"title"};
+const NODES=[...new Set([...Object.values(M).map(m=>m.node),"answerKeys","entryKeys"])];
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D={},loaded={};NODES.forEach(n=>D[n]={});
+const vals=n=>Object.values(D[n]||{}),cnt=(n,fn)=>fn?vals(n).filter(fn).length:vals(n).length;
+const fmt=(v,t)=>{if(!v)return"—";const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString(undefined,t?{dateStyle:"medium",timeStyle:"short"}:{dateStyle:"medium"})};
+function lab(n,id){const r=D[n]?.[id];if(!r)return id?"(deleted)":"—";let s=r[LBL[n]]||id;if(n==="students"&&r.studentId)s+=` (${r.studentId})`;return s}
+const toast=(t,e)=>{const d=document.createElement("div");d.textContent=t;if(e)d.className="e";$("#toast").append(d);setTimeout(()=>d.remove(),3800)};
+const errMsg=e=>({"auth/email-already-in-use":"That email already has an account.","auth/invalid-email":"That email address is not valid.","auth/weak-password":"Password must be at least 6 characters.","auth/network-request-failed":"Network error. Check your connection."}[e?.code]||(/permission/i.test(e?.message||"")?"Permission denied by database rules.":e?.msg||e?.message||"Something went wrong."));
+const ask=(msg,ok="Delete")=>new Promise(r=>{const d=$("#ask");$("#askMsg").textContent=msg;$("#askOk").textContent=ok;d.returnValue="";d.onclose=()=>r(d.returnValue==="ok");d.showModal()});
+const badge=v=>{const s=String(v).toLowerCase();const c=/^(active|published|completed|verified|evaluated|pass|enrolled|success|submitted)$/.test(s)&&s!=="submitted"?"g":/^(inactive|closed|dropped|fail|revoked|warning)$/.test(s)?"r":"";return `<span class="bg ${c}">${esc(v)}</span>`};
+const hdr=(m,k)=>k==="id"?"User ID":k==="createdAt"?(m.dl||"Created"):(m.f.find(f=>f[0]===k)||[0,k])[1].replace(/ \(.*\)/,"");
+function cell(m,r,id,k){
+  if(k==="id")return `<code>${esc(id)}</code>`;if(k==="createdAt")return fmt(r.createdAt);if(k==="correct")return esc((m.keyNode?D[m.keyNode]?.[r[m.par]]:D.answerKeys[r.exam])?.[id]||"—");
+  const f=m.f.find(x=>x[0]===k),v=r[k];if(v===undefined||v==="")return"—";
+  if(f[2]==="r")return esc(lab(f[3],v));if(f[2]==="d"||f[2]==="dt")return fmt(v,f[2]==="dt");
+  if(f[2]==="s"&&k!=="correct")return badge(v);
+  if(f[2]==="u")return `<a href="${esc(v)}" target="_blank" rel="noopener">open</a>`;return esc(v)}
+
+/* ---------- logging & saving ---------- */
+let ME,PROFILE={};
+const log=(action,m,target)=>push(ref(db,"activityLogs"),{action,module:m.t,target:String(target||""),actorUid:ME.uid,actorName:PROFILE.name||ME.email,role:"admin",createdAt:serverTimestamp()}).catch(()=>{});
+async function save(m,id,v){
+  const isNew=!id,ts=serverTimestamp(),up={};let data={...v};
+  if(m.user&&isNew){
+    const c=await createUserWithEmailAndPassword(secAuth,v.email,v.password);id=c.user.uid;await signOut(secAuth);
+    delete data.password;if(m.node==="questions"){const ex=data.exam||D.questions[id]?.exam,old=D.questions[id]?.exam;if(old&&old!==ex)up[`answerKeys/${old}/${id}`]=null;up[`answerKeys/${ex}/${id}`]=data.correct;delete data.correct}data.uid=id;
+    up[`users/${id}`]={name:v.name,email:v.email,phone:v.phone||"",role:m.user,state:v.state||"",status:v.status,createdAt:ts};
+  }else if(isNew)id=(m.key&&m.key(v))||push(ref(db,m.node)).key;
+  if(m.keyNode){const nw=data[m.par],od=D[m.node][id]?.[m.par];if(od&&od!==nw)up[`${m.keyNode}/${od}/${id}`]=null;up[`${m.keyNode}/${nw}/${id}`]=data.correct;delete data.correct}
+  if(isNew)data.createdAt=ts;else data.updatedAt=ts;if(v.student)data.state=D.students[v.student]?.state||"";
+  delete data.password;
+  for(const k in data)up[`${m.node}/${id}/${k}`]=data[k];
+  if(m.user&&!isNew)["name","phone","state","status"].forEach(k=>{if(k in data)up[`users/${id}/${k}`]=data[k]});
+  await update(ref(db),up);
+  if(m.post)await m.post(v,id,isNew);
+  log(isNew?"Created":"Updated",m,v[m.l]?(m.f.find(f=>f[0]===m.l)[2]==="r"?lab(m.f.find(f=>f[0]===m.l)[3],v[m.l]):v[m.l]):id);
+}
+
+/* ---------- views ---------- */
+const V={key:"dashboard",q:"",fs:{},page:1};const PS=10;
+const view=$("#view");
+function nav(){$("#nav").innerHTML=NAV.map(([g,ks])=>`<h6>${g}</h6>`+ks.map(k=>`<a href="#${k}" data-k="${k}">${TITLES[k]||M[k].t}</a>`).join("")).join("")}
+function route(){
+  const k=(location.hash||"#dashboard").slice(1);V.key=(k==="dashboard"||k==="reports"||k==="catalog"||M[k])?k:"dashboard";V.q="";V.fs={};V.page=1;
+  $("#ttl").textContent=TITLES[V.key]||M[V.key].t;
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===V.key));
+  closeSide();
+  if(V.key==="dashboard")dash();else if(V.key==="reports")reports();else if(V.key==="catalog")catalog();else mod();
+  window.scrollTo(0,0)}
+const bars=(items,pct)=>{if(!items.length)return `<p class="em">No data yet.</p>`;const mx=Math.max(1,...items.map(i=>i[1]));return items.map(([l,v,t])=>`<div class="br"><span title="${esc(l)}">${esc(l)}</span><div><i style="width:${pct?v:v/mx*100}%"></i></div><span>${esc(t??v)}</span></div>`).join("")};
+const group=(arr,fn)=>{const o={};arr.forEach(x=>{const k=fn(x);o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+
+function dash(){
+  if(V.key!=="dashboard")return;
+  const L=n=>loaded[n]?cnt(n):"…";
+  const K=[["Total students",L("students")],["Total coordinators",L("coordinators")],["Research faculty",L("researchFaculty")],["Research registrations",L("researchRegistrations")],["Total states",L("states")],["Total courses",L("courses")],["Active enrollments",cnt("enrollments",e=>e.status==="active")],["Completed courses",cnt("enrollments",e=>e.status==="completed")],["Pending assignments",cnt("submissions",s=>s.status==="submitted")],["Exams",L("exams")]];
+  const pass=cnt("results",r=>r.status==="pass"),fail=cnt("results",r=>r.status==="fail"),rate=pass+fail?Math.round(pass/(pass+fail)*100):0;
+  const recent=Object.values(D.activityLogs).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,7);
+  view.innerHTML=`<div class="kp">${K.map(([l,v])=>`<div class="k"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+  <div class="g2"><div class="pn"><h3>Examination statistics</h3>${bars([["Exams",cnt("exams")],["Questions",cnt("questions")],["Attempts",cnt("attempts")],["Passed",pass],["Failed",fail]])}<p style="margin-top:10px;color:var(--mu)">Pass rate: <b>${rate}%</b></p></div>
+  <div class="pn"><h3>Recent activity</h3>${recent.length?recent.map(l=>`<div class="br" style="grid-template-columns:1fr auto"><span>${esc(l.actorName)} ${esc(String(l.action).toLowerCase())} ${esc(l.module)}: ${esc(l.target)}</span><span style="color:var(--mu)">${fmt(l.createdAt,1)}</span></div>`).join(""):`<p class="em">No activity yet.</p>`}</div></div><p style="margin-top:16px"><button class="btn sec" id="bf">Prepare older records</button> <small style="color:var(--mu)">Run once: tags old records with a state and hides exam answers from students.</small></p>`;$("#bf").onclick=backfill}
+
+async function backfill(){
+  if(!await ask("Tag older records with a state and move exam answers into the protected answer store? Nothing else is changed.","Tag records"))return;
+  const up={};let n=0;
+  ["enrollments","submissions","attempts","results","certificates"].forEach(k=>Object.entries(D[k]).forEach(([id,r])=>{if(r.state===undefined){up[`${k}/${id}/state`]=D.students[r.student]?.state||"";n++}}));
+  Object.entries(D.questions).forEach(([id,r])=>{if(r.correct!==undefined){up[`answerKeys/${r.exam}/${id}`]=r.correct;up[`questions/${id}/correct`]=null;n++}});
+  ["announcements","notifications"].forEach(k=>Object.entries(D[k]).forEach(([id,r])=>{if(r.state===undefined){up[`${k}/${id}/state`]="";n++}}));
+  const qc={};Object.entries(D.questions).forEach(([id,q])=>{up[`examQuestions/${q.exam}/${id}`]={text:q.text,optA:q.optA,optB:q.optB,optC:q.optC||"",optD:q.optD||"",marks:q.marks};qc[q.exam]=(qc[q.exam]||0)+1;n++});Object.entries(qc).forEach(([e,c])=>up[`exams/${e}/questionCount`]=c);
+  try{if(n)await update(ref(db),up);toast(n?`Tagged ${n} record(s).`:"Nothing to tag.")}catch(e){toast(errMsg(e),1)}}
+let scoring=false;
+async function autoScore(){ // grades submitted exam attempts using the answer key, which only admins can read
+  if(scoring||!ME||!["attempts","questions","exams","results"].every(n=>loaded[n]))return;
+  const up={},sc={},pairs=new Set();
+  Object.entries(D.attempts).forEach(([id,a])=>{
+    if(a.status!=="submitted"||a.score!==undefined||!D.exams[a.exam])return;
+    const qs=Object.entries(D.questions).filter(([,q])=>q.exam===a.exam);if(!qs.length)return;
+    const ans=a.answers||{};let t=0;qs.forEach(([qid,q])=>{if(ans[qid]===q.correct)t+=Number(q.marks)||0});
+    sc[id]=t;up[`attempts/${id}/score`]=t;up[`attempts/${id}/scoredAt`]=serverTimestamp();pairs.add(a.student+"|"+a.exam)});
+  pairs.forEach(p=>{const [st,ex]=p.split("|"),e=D.exams[ex];
+    const all=Object.entries(D.attempts).filter(([,a])=>a.student===st&&a.exam===ex&&a.status==="submitted").sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(0,e.attempts||99);
+    const best=Math.max(...all.map(([id,a])=>sc[id]??a.score??0)),rid=`${ex}_${st}`,b=`results/${rid}`;
+    Object.assign(up,{[`${b}/student`]:st,[`${b}/exam`]:ex,[`${b}/course`]:e.course,[`${b}/marks`]:best,[`${b}/total`]:e.totalMarks,[`${b}/status`]:best>=(e.passMarks||0)?"pass":"fail",[`${b}/state`]:D.students[st]?.state||"",[`${b}/updatedAt`]:serverTimestamp()});
+    if(!D.results[rid])up[`${b}/createdAt`]=serverTimestamp()});
+  if(!pairs.size)return;
+  scoring=true;try{await update(ref(db),up);toast(`Graded ${pairs.size} exam attempt group(s).`)}catch(e){console.error("Auto-scoring failed",e)}finally{scoring=false}}
+function reports(){
+  if(V.key!=="reports")return;
+  const E=vals("enrollments"),C=D.courses;
+  const comp=Object.entries(C).map(([id,c])=>{const e=E.filter(x=>x.course===id),d=e.filter(x=>x.status==="completed").length;return[c.title,e.length?Math.round(d/e.length*100):0,`${d}/${e.length}`]});
+  const asg=Object.entries(D.assignments).map(([id,a])=>{const s=vals("submissions").filter(x=>x.assignment===id&&x.status==="evaluated"&&a.marks);return[a.title,s.length?Math.round(s.reduce((t,x)=>t+(x.marks||0),0)/s.length/a.marks*100):0,`${s.length} graded`]});
+  const ex=Object.entries(D.exams).map(([id,e])=>{const r=vals("results").filter(x=>x.exam===id),p=r.filter(x=>x.status==="pass").length;return[e.title,r.length?Math.round(p/r.length*100):0,`${p}/${r.length} pass`]});
+  const P=(t,b)=>`<div class="pn"><h3>${t}</h3>${b}</div>`;
+  view.innerHTML=`<div class="g2">`+
+   P("Students by state",bars(group(vals("students"),s=>lab("states",s.state))))+
+   P("Course enrollments",bars(group(E,e=>lab("courses",e.course))))+
+   P("Course completion (%)",bars(comp,1))+
+   P("Assignment performance (avg %)",bars(asg,1))+
+   P("Examination pass rate (%)",bars(ex,1))+
+   P("Certificates",bars(group(vals("certificates"),c=>c.verification||"pending")))+
+   P("Coordinator activity (log entries)",bars(group(vals("activityLogs").filter(l=>l.role==="coordinator"),l=>l.actorName||"Unknown")))+`</div>`}
+
+function mod(){
+  const m=M[V.key],fl=m.f.filter(f=>f[0]==="status"||f[0]==="state"||f[0]==="school"||(f[0]==="course"&&m.node!=="enrollments"&&m.node!=="results"&&m.node!=="certificates"));
+  const opts=f=>f[2]==="r"?Object.keys(D[f[3]]).sort((a,b)=>lab(f[3],a).localeCompare(lab(f[3],b))).map(id=>[id,lab(f[3],id)]):f[3].map(x=>[x,x]);
+  view.innerHTML=`<div class="tb"><input id="q" type="search" placeholder="Search ${m.t.toLowerCase()}…" aria-label="Search">`+
+   fl.map(f=>`<select data-f="${f[0]}" aria-label="Filter by ${f[1]}"><option value="">All ${f[2]==="r"?f[1].toLowerCase()+"s":"statuses"}</option>${opts(f).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>`).join("")+
+   (m.nc?"":`<button class="btn" id="add">+ Add</button>`)+(m.node==="schools"?`<button class="btn sec" id="seed">Load the 8 default schools</button>`:"")+(m.node==="lessons"?`<button class="btn sec" id="seedU1">Add Unit 01: Becoming a Researcher in the AI Era</button>`:"")+`</div><div id="tbl"></div>`;
+  $("#q").oninput=e=>{V.q=e.target.value.toLowerCase();V.page=1;table()};
+  view.querySelectorAll("select[data-f]").forEach(s=>s.onchange=()=>{V.fs[s.dataset.f]=s.value;V.page=1;table()});
+  if(!m.nc)$("#add").onclick=()=>openForm(m);
+  if($("#seed"))$("#seed").onclick=seedSchools;
+  if($("#seedU1"))$("#seedU1").onclick=seedUnit1;
+  table()}
+const DEFAULT_SCHOOLS=[
+["School of Vocational Skills","School","Learn Skills. Build Competence. Create Opportunities without any basic qualification"],
+["School of Education & Training","School","For educators, academic leaders, institutions and professionals"],
+["School of Languages","School","A flexible language-learning connecting communication, culture, career global opportunities"],
+["School of Management Studies","School","Builds visionary leaders through strategic thinking, ethical practice, real-world innovation, and mentorship"],
+["School of Indian Knowledge Systems & Yoga","School","Ancient Wisdom through modern learning technologies"],
+["School of Academic Research","School","Research ecosystem supporting scholars, teachers, institutions and independent researchers"],
+["School of Guidance and Counselling","School","Supporting all through structured guidance and developmental programmes"],
+["Competitive Examination Division","Division","Builds exam readiness through expert mentorship, structured mock tests, strategic problem-solving, and guidance"]];
+async function seedUnit1(){
+  const sch=Object.entries(D.schools).find(([,x])=>x.name==="School of Academic Research");
+  if(!sch)return toast("Open Schools & divisions and load the default schools first.",1);
+  const path="materials/unit-01-becoming-a-researcher-in-the-ai-era.html";
+  if(vals("lessons").some(l=>l.htmlUrl===path))return toast("Unit 01 is already added.");
+  const CT="AI-Integrated Academic Mentoring Programme",ST_="Research Foundations",ts=serverTimestamp(),up={};
+  let cid=Object.entries(D.courses).find(([,c])=>c.title===CT)?.[0];
+  if(!cid){cid=push(ref(db,"courses")).key;up[`courses/${cid}`]={title:CT,school:sch[0],duration:"Self-paced",status:"active",entryTest:"none",entryPass:50,description:"Self-learning units for researchers working in the age of AI.",createdAt:ts}}
+  let sid=Object.entries(D.subjects).find(([,x])=>x.course===cid&&x.title===ST_)?.[0];
+  if(!sid){sid=push(ref(db,"subjects")).key;up[`subjects/${sid}`]={course:cid,title:ST_,createdAt:ts}}
+  const mid=push(ref(db,"modules")).key,lid=push(ref(db,"lessons")).key,T1="Unit 01: Becoming a Researcher in the AI Era";
+  up[`modules/${mid}`]={course:cid,subject:sid,title:T1,order:1,createdAt:ts};
+  up[`lessons/${lid}`]={course:cid,subject:sid,module:mid,title:T1,htmlUrl:path,order:1,status:"published",createdAt:ts};
+  try{await update(ref(db),up);toast("Unit 01 added under School of Academic Research.");log("Created",{t:"Lessons"},T1)}catch(x){toast(errMsg(x),1)}}
+async function seedSchools(){
+  const have=new Set(vals("schools").map(x=>x.name)),up={};let n=0;
+  DEFAULT_SCHOOLS.forEach(([name,kind,tagline],i)=>{if(have.has(name))return;up[`schools/${push(ref(db,"schools")).key}`]={name,kind,tagline,order:i+1,status:"active",createdAt:serverTimestamp()};n++});
+  if(!n)return toast("All default schools already exist.");
+  try{await update(ref(db),up);toast(`${n} school${n>1?"s":""} added.`)}catch(x){toast(errMsg(x),1)}}
+
+function catalog(){
+  if(!["schools","courses","subjects","modules","lessons"].every(n=>loaded[n])){view.innerHTML=`<div class="tw"><p class="em">Loading…</p></div>`;return}
+  const by=(n,k,id)=>Object.entries(D[n]).filter(([,r])=>r[k]===id).sort((a,b)=>(a[1].order||0)-(b[1].order||0)||String(a[1].title||a[1].name).localeCompare(String(b[1].title||b[1].name)));
+  const lessons=mid=>by("lessons","module",mid).map(([,l])=>`<li>📄 ${esc(l.title)} ${l.status?badge(l.status):""}</li>`).join("");
+  const modules=sid=>by("modules","subject",sid).map(([mid,m])=>`<details><summary>🧩 ${esc(m.title)}</summary><ul>${lessons(mid)||`<li class="em2">No lessons yet</li>`}</ul></details>`).join("");
+  const subjects=cid=>by("subjects","course",cid).map(([sid,x])=>`<details><summary>📘 ${esc(x.title)}</summary>${modules(sid)||`<ul><li class="em2">No modules yet</li></ul>`}</details>`).join("");
+  const courses=sid=>by("courses","school",sid).map(([cid,c])=>`<details><summary>🎓 ${esc(c.title)} ${badge(c.status||"draft")}</summary>${subjects(cid)||`<ul><li class="em2">No subjects yet</li></ul>`}</details>`).join("");
+  const sc=Object.entries(D.schools).sort((a,b)=>(a[1].order||99)-(b[1].order||99));
+  const orphan=Object.entries(D.courses).filter(([,c])=>!D.schools[c.school]);
+  view.innerHTML=`<style>.ct details{margin:4px 0 4px 18px}.ct>details{margin-left:0;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:10px 14px;margin-bottom:10px}.ct summary{cursor:pointer;font-weight:600;padding:3px 0}.ct>details>summary{font-size:1.05rem}.ct ul{margin:4px 0 4px 36px}.em2{color:var(--mu);list-style:none}</style>
+   <p style="color:var(--mu);margin-bottom:12px">School → Course → Subject → Module → Lesson. Add items from the Schools, Courses, Subjects, Modules and Lessons pages.</p>
+   <div class="ct">${sc.length?sc.map(([id,x])=>`<details><summary>🏫 ${esc(x.name)} <small style="color:var(--mu)">(${by("courses","school",id).length} courses)</small></summary>${courses(id)||`<ul><li class="em2">No courses yet</li></ul>`}</details>`).join(""):`<p class="em">No schools yet. Open Schools &amp; divisions and use “Load the 8 default schools”.</p>`}
+   ${orphan.length?`<details><summary>⚠️ Courses without a school (${orphan.length})</summary>${orphan.map(([cid,c])=>`<details><summary>🎓 ${esc(c.title)}</summary>${subjects(cid)}</details>`).join("")}<ul><li class="em2">Edit these courses and pick a school.</li></ul></details>`:""}</div>`}
+
+function table(){
+  const m=M[V.key],box=$("#tbl");if(!box||!M[V.key])return;
+  if(!loaded[m.node]){box.innerHTML=`<div class="tw"><p class="em">Loading…</p></div>`;return}
+  let rows=Object.entries(D[m.node]).filter(([id,r])=>Object.entries(V.fs).every(([k,v])=>!v||r[k]===v)&&(!V.q||m.c.map(k=>cell(m,r,id,k).replace(/<[^>]+>/g,"")).join(" ").toLowerCase().includes(V.q)));
+  rows.sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const pages=Math.max(1,Math.ceil(rows.length/PS));V.page=Math.min(V.page,pages);
+  const sl=rows.slice((V.page-1)*PS,V.page*PS),hasSt=m.f.some(f=>f[0]==="status"&&f[3].includes("active")&&f[3].includes("inactive"));
+  box.innerHTML=`<div class="tw"><table><thead><tr>${m.c.map(k=>`<th>${hdr(m,k)}</th>`).join("")}<th></th></tr></thead><tbody>`+
+   (sl.length?sl.map(([id,r])=>`<tr>${m.c.map(k=>`<td>${cell(m,r,id,k)}</td>`).join("")}<td class="ac" data-id="${esc(id)}">${m.ro?"":`<button data-a="e">${m.nc?"Evaluate":"Edit"}</button>`}${hasSt?`<button data-a="t">${r.status==="active"?"Deactivate":"Activate"}</button>`:""}${m.nd?"":`<button data-a="d" class="d">Delete</button>`}</td></tr>`).join(""):`<tr><td colspan="${m.c.length+1}" class="em">${rows.length||Object.keys(D[m.node]).length?"No matches for your search or filters.":`Nothing here yet.${m.nc?"":" Use “Add” to create the first entry."}`}</td></tr>`)+
+   `</tbody></table></div><div class="pg"><span>${rows.length} item${rows.length===1?"":"s"}</span><button class="btn sec" data-p="-1" ${V.page<2?"disabled":""}>Prev</button><span>Page ${V.page} of ${pages}</span><button class="btn sec" data-p="1" ${V.page>=pages?"disabled":""}>Next</button></div>`}
+
+view.addEventListener("click",async e=>{
+  const p=e.target.closest("[data-p]");if(p){V.page+=+p.dataset.p;table();return}
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const m=M[V.key],id=b.parentElement.dataset.id,r=D[m.node][id],name=r[m.l];
+  const nm=m.f.find(f=>f[0]===m.l)?.[2]==="r"?lab(m.f.find(f=>f[0]===m.l)[3],name):name;
+  try{
+   if(b.dataset.a==="e")openForm(m,id);
+   else if(b.dataset.a==="t"){const ns=r.status==="active"?"inactive":"active";const up={[`${m.node}/${id}/status`]:ns};if(m.user)up[`users/${id}/status`]=ns;await update(ref(db),up);log(`Set ${ns}`,m,nm);toast(`Set to ${ns}.`)}
+   else if(await ask(`${m.node==="entryResults"?"Reset this entry-test attempt so the student can retake it? ":""}Delete “${nm||id}”? This cannot be undone.${m.user?" Their sign-in account stays in Firebase Authentication until removed in the console.":""}`)){const up={[`${m.node}/${id}`]:null};if(m.user)up[`users/${id}`]=null;if(m.keyNode)up[`${m.keyNode}/${r[m.par]}/${id}`]=null;if(m.node==="entryResults")up[`entryAnswers/${id}`]=null;if(m.node==="questions")up[`answerKeys/${r.exam}/${id}`]=null;if(m.node==="questions"){up[`examQuestions/${r.exam}/${id}`]=null;up[`exams/${r.exam}/questionCount`]=Math.max(0,Object.values(D.questions).filter(q=>q.exam===r.exam).length-1)}await update(ref(db),up);log("Deleted",m,nm);toast("Deleted.")}
+  }catch(x){toast(errMsg(x),1)}
+});
+
+/* ---------- form ---------- */
+let E={};
+function openForm(m,id){
+  E={m,id};const r=id?{...D[m.node][id]}:{};if(m.keyNode&&id)r.correct=D[m.keyNode]?.[r[m.par]]?.[id]||"A";if(m.node==="questions"&&id)r.correct=D.answerKeys[r.exam]?.[id]||"A";
+  const fs=m.f.filter(f=>!(id&&f[0]==="password")&&!(id&&m.ef&&!m.ef.includes(f[0])));
+  $("#dt").textContent=(id?(m.nc?"Evaluate ":"Edit "):"Add ")+m.t.replace(/s$/,"").toLowerCase();
+  $("#fg").innerHTML=fs.map(f=>{
+    const [k,l,t,o,req]=f,v=r[k]??(t==="s"?o[0]:""),w=(t==="a")?" w":"",lb=`<label for="f_${k}">${l}${req?" *":""}</label>`;
+    let inp;
+    if(t==="s")inp=`<select id="f_${k}">${o.map(x=>`<option ${x===v?"selected":""}>${x}</option>`).join("")}</select>`;
+    else if(t==="r")inp=`<select id="f_${k}" data-ref="${o}" data-v="${esc(v)}" ${f[5]?`data-dep="${f[5]}"`:""}></select>`;
+    else if(t==="a")inp=`<textarea id="f_${k}">${esc(v)}</textarea>`;
+    else inp=`<input id="f_${k}" type="${{t:"text",e:"email",p:"tel",n:"number",d:"date",dt:"datetime-local",u:"url",w:"password"}[t]}" value="${esc(v)}" ${t==="n"?'min="0" step="any"':""} ${t==="e"&&id&&m.user?"readonly":""} ${t==="w"?'autocomplete="new-password"':""}>`;
+    return `<div class="${w}">${lb}${inp}</div>`}).join("");
+  $("#fe").style.display="none";fillRefs();
+  // lessons: derive course from the saved module so edit shows the full chain
+  if(m.node==="lessons"&&id){const c=$("#f_course");if(c&&!c.value){c.dataset.v=D.modules[r.module]?.course||"";fillRefs()}}
+  fs.filter(f=>f[2]==="r").forEach(f=>{const el=$("#f_"+f[0]);el.addEventListener("change",()=>{
+    document.querySelectorAll(`#fg select[data-dep="${f[0]}"]`).forEach(d=>{d.dataset.v="";d.value=""});fillRefs()})});
+  $("#dlg").showModal()}
+function fillRefs(){document.querySelectorAll("#fg select[data-ref]").forEach(sel=>{const o=sel.dataset.ref,cur=sel.value||sel.dataset.v,dep=sel.dataset.dep,pv=dep?($("#f_"+dep)?.value||""):"";
+  const ids=Object.keys(D[o]).filter(x=>!(o==="states"&&D[o][x].status==="inactive"&&x!==cur)&&(!dep||!pv||D[o][x][dep]===pv)).sort((a,b)=>lab(o,a).localeCompare(lab(o,b)));
+  sel.innerHTML=!loaded[o]?`<option value="">Loading…</option>`:`<option value="">${ids.length?"Select…":(dep&&!pv?"Choose "+dep+" first":"None yet. Add one in "+(M[Object.keys(M).find(k=>M[k].node===o)]?.t||o)+" first")}</option>`+ids.map(x=>`<option value="${esc(x)}">${esc(lab(o,x))}</option>`).join("");sel.value=ids.includes(cur)?cur:""})}
+$("#fc").onclick=()=>$("#dlg").close();
+$("#f").onsubmit=async e=>{
+  e.preventDefault();const {m,id}=E,v={},fe=$("#fe"),btn=$("#fs");
+  const fail=t=>{fe.textContent=t;fe.style.display="block"};
+  for(const f of m.f){const el=$("#f_"+f[0]);if(!el)continue;let x=el.value.trim();
+    if(f[4]&&!x)return fail(`${f[1].replace(/ \(.*\)/,"")} is required.`);
+    if(f[2]==="n"&&x!=="")x=Number(x);if(f[2]==="w"&&x.length<6)return fail("Password must be at least 6 characters.");v[f[0]]=x}
+  btn.disabled=true;btn.textContent="Saving…";
+  try{const er=m.pre&&m.pre(v,id,!id);if(er)throw{msg:er};await save(m,id,v);$("#dlg").close();toast("Saved.")}
+  catch(x){fail(errMsg(x))}finally{btn.disabled=false;btn.textContent="Save"}};
+
+/* ---------- chrome: sidebar, bell, profile ---------- */
+const openSide=()=>{$("#side").classList.add("open");$("#scrim").classList.add("show")},closeSide=()=>{$("#side").classList.remove("open");$("#scrim").classList.remove("show")};
+$("#burger").onclick=openSide;$("#scrim").onclick=closeSide;
+const pops=["bellPop","prof"];
+const toggle=id=>pops.forEach(p=>$("#"+p).classList.toggle("show",p===id&&!$("#"+p).classList.contains("show")));
+$("#bell").onclick=e=>{e.stopPropagation();toggle("bellPop");localStorage.setItem("lms_admin_seen",Date.now());bell()};
+$("#avb").onclick=e=>{e.stopPropagation();toggle("prof")};
+document.addEventListener("click",e=>{if(!e.target.closest(".pop"))toggle()});
+function bell(){
+  const n=Object.values(D.notifications).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)),seen=+localStorage.getItem("lms_admin_seen")||0;
+  const un=$("#bellPop").classList.contains("show")?0:n.filter(x=>(x.createdAt||0)>seen).length;
+  $("#bd").hidden=!un;$("#bd").textContent=un;
+  $("#bellPop").innerHTML=(n.slice(0,6).map(x=>`<div class="it"><b>${esc(x.title)}</b><br>${esc(x.message||"")}<br><small style="color:var(--mu)">${fmt(x.createdAt,1)}</small></div>`).join("")||`<div class="it">No notifications yet.</div>`)+`<button class="row" onclick="location.hash='notifications'">View all</button>`}
+$("#out").onclick=async()=>{sessionStorage.removeItem("lms_session");await signOut(auth);location.replace(LOGIN)};
+
+/* ---------- live data ---------- */
+let raf;const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{bell();autoScore();if($("#dlg").open)fillRefs();if(V.key==="dashboard")dash();else if(V.key==="reports")reports();else if(V.key==="catalog")catalog();else table()})};
+function listen(){NODES.forEach(n=>onValue(ref(db,n),s=>{D[n]=s.val()||{};loaded[n]=1;refresh()},e=>{loaded[n]=1;toast(`Cannot read “${n}”: ${errMsg(e)}`,1);refresh()}))}
+
+/* ---------- access guard ---------- */
+let started=false;
+onAuthStateChanged(auth,async u=>{
+  if(!u){location.replace(LOGIN);return}
+  if(started)return;
+  try{
+    const rs=await get(ref(db,`users/${u.uid}/role`)),role=rs.exists()?String(rs.val()).toLowerCase():null;
+    if(role!=="admin"){$("#bootMsg").textContent="Access denied. This area is for administrators only. Redirecting…";
+      setTimeout(async()=>{if(PORTALS[role])location.replace(PORTALS[role]);else{await signOut(auth);location.replace(LOGIN)}},1500);return}
+    started=true;ME=u;
+    const ps=await get(ref(db,`users/${u.uid}`));PROFILE=ps.val()||{};
+    const nm=PROFILE.name||u.email;$("#pn").textContent=nm;$("#pe").textContent=u.email;$("#avb").textContent=nm.charAt(0).toUpperCase();
+    nav();listen();window.addEventListener("hashchange",route);route();$("#boot").hidden=true;
+  }catch(e){$("#bootMsg").textContent="Could not verify access: "+errMsg(e)}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.jpg">
+<title>Sahapaati-The Learning Solutions LLP · Student sign in or register</title>
+<meta name="description" content="Sahapaati-The Learning Solutions LLP Learning Management System. Students can register or sign in, choose a course, pass its entry test and enroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16194d; --ink-2:#23277a; --chalk:#f4f6fb; --paper:#ffffff;
+  --saffron:#f2b134; --saffron-d:#c98a0a; --text:#1c2033; --muted:#5d6480;
+  --line:#d9deec; --ok:#157347; --ok-bg:#e6f4ec; --err:#b3261e; --err-bg:#fdecea;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --chalk:#0f1226; --paper:#181c3a; --text:#eceefa; --muted:#a3a9c8; --line:#2d3260;
+    --ok:#6fd49b; --ok-bg:#12301f; --err:#ff9a92; --err-bg:#3a1714;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--text);background:var(--chalk);line-height:1.55;-webkit-font-smoothing:antialiased}
+.shell{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100%}
+
+/* Brand panel */
+.brand{position:relative;background:var(--ink);color:#fff;padding:48px clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden}
+.brand::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(160deg,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 75%)}
+.brand>*{position:relative}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:1.35rem}
+.logo .lg{width:56px;height:56px;flex:none;border-radius:12px;background:#fff;padding:3px;object-fit:contain}
+.logo small{display:block;font-family:var(--body);font-weight:400;font-size:.78rem;color:#b9bfe6;margin-top:-2px}
+.pitch h1{font-family:var(--head);font-weight:700;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.08;letter-spacing:-.02em;max-width:15ch}
+.pitch p{margin-top:18px;max-width:46ch;color:#c9cef0;font-size:1.05rem}
+.ledger{list-style:none;padding:0;margin-top:34px;max-width:46ch;border-top:2px solid var(--saffron)}
+.ledger li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.95rem}
+.ledger b{font-weight:600}
+.ledger span{color:#aab1de;text-align:right}
+.brand footer{font-size:.82rem;color:#99a0d0}
+
+/* Sign-in panel */
+.panel{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.card{width:100%;max-width:420px}
+.card h2{font-family:var(--head);font-size:1.9rem;letter-spacing:-.01em}
+.card .sub{color:var(--muted);margin:6px 0 26px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.control{position:relative}
+input[type=email],input[type=password],input[type=text]{width:100%;height:48px;padding:0 14px;font:inherit;color:var(--text);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;transition:border-color .15s,box-shadow .15s}
+input:focus-visible{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(35,39,122,.22)}
+.control input{padding-right:78px}
+.toggle{position:absolute;right:6px;top:6px;height:36px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);font:600 .85rem var(--body);cursor:pointer}
+.toggle:hover{background:rgba(35,39,122,.08)}
+.toggle:focus-visible,.link:focus-visible,.check input:focus-visible,.btn:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toggle{color:var(--saffron)}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-4px 0 22px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--ink-2)}
+.link{background:none;border:0;padding:0;font:600 .92rem var(--body);color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .link{color:var(--saffron)}}
+.btn{width:100%;height:50px;border:0;border-radius:8px;background:var(--saffron);color:#1a1500;font:700 1rem var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .05s}
+.btn:hover:not(:disabled){background:#f6bf55}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.spinner{width:18px;height:18px;border:3px solid rgba(26,21,0,.25);border-top-color:#1a1500;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg{display:none;padding:12px 14px;border-radius:8px;font-size:.92rem;margin-bottom:18px;border:1px solid transparent}
+.msg.show{display:block}
+.msg.error{background:var(--err-bg);color:var(--err);border-color:currentColor}
+.msg.success{background:var(--ok-bg);color:var(--ok);border-color:currentColor}
+.help{margin-top:26px;font-size:.88rem;color:var(--muted)}
+
+/* Session check overlay */
+.boot{position:fixed;inset:0;z-index:10;background:var(--chalk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted)}
+.boot[hidden]{display:none}
+.boot .spinner{display:block;width:34px;height:34px;border-color:var(--line);border-top-color:var(--ink-2)}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .brand{padding:28px 24px 32px;gap:22px}
+  .pitch h1{font-size:2rem;max-width:none}
+  .ledger,.brand footer{display:none}
+  .panel{align-items:flex-start;padding:28px 20px 48px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1.5s!important;transition:none!important}}
+.roles{display:grid;gap:12px}
+.role{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;transition:border-color .15s,transform .05s}
+.role:hover{border-color:var(--ink-2)}.role:active{transform:translateY(1px)}
+.role:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.role .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.role b{display:block;font-family:var(--head);font-size:1.05rem}.role small{color:var(--muted);font-size:.86rem}
+.role .go{margin-left:auto;font-weight:700;color:var(--ink-2)}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.tabs button{height:44px;border:0;background:var(--paper);color:var(--muted);font:600 .95rem var(--body);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink-2);color:#fff}
+select,input[type=tel]{width:100%;height:48px;padding:0 14px;font:inherit;color:var(--text);background:var(--paper);border:1.5px solid var(--line);border-radius:8px}
+select:focus-visible,input[type=tel]:focus-visible{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(35,39,122,.22)}
+.staff{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.staff a{color:var(--ink-2);font-weight:600;margin-right:14px;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .staff a{color:var(--saffron)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <section class="brand">
+    <div class="logo">
+      <img src="assets/logo.jpg" alt="Sahapaati-The Learning Solutions LLP logo" class="lg">
+      <div>Sahapaati-The Learning Solutions LLP<small>Learning Management System</small></div>
+    </div>
+
+    <div class="pitch">
+      <h1>Welcome to Sahapaati-The Learning Solutions LLP.</h1>
+      <p>Register or sign in, pick a course, pass its short MCQ entry test, and enroll.</p>
+      <ul class="ledger"><li><b>1 · Register or sign in</b><span>Free student account</span></li><li><b>2 · Choose a course</b><span>Across our schools</span></li><li><b>3 · Pass the entry MCQ</b><span>Then enroll instantly</span></li></ul>
+    </div>
+
+    <footer>&copy; <span id="year"></span> Sahapaati-The Learning Solutions LLP.</footer>
+  </section>
+
+  <main class="panel">
+    <div class="card">
+      <h2 id="ttl">Student sign in</h2>
+      <p class="sub" id="sub">Welcome back. Sign in to choose a course and continue learning.</p>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tabIn" aria-selected="true">Sign in</button><button type="button" role="tab" id="tabUp" aria-selected="false">Register</button></div>
+      <div class="msg" id="message" role="alert"></div>
+
+      <form id="inForm" novalidate>
+        <div class="field"><label for="iemail">Email</label><input id="iemail" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="ipass">Password</label><div class="control"><input id="ipass" type="password" autocomplete="current-password" required><button type="button" class="toggle" data-for="ipass">Show</button></div></div>
+        <div class="row"><label class="check"><input type="checkbox" id="remember" checked> Keep me signed in</label><button type="button" class="link" id="forgot">Forgot password?</button></div>
+        <button class="btn" id="inBtn"><span class="spinner"></span><span>Sign in</span></button>
+      </form>
+
+      <form id="upForm" novalidate hidden>
+        <div class="field"><label for="rname">Full name</label><input id="rname" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="field"><label for="remail">Email</label><input id="remail" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="rphone">Phone</label><input id="rphone" type="tel" autocomplete="tel" maxlength="30"></div>
+        <div class="field"><label for="rstate">State</label><select id="rstate" required><option value="">Loading states…</option></select></div>
+        <div class="field"><label for="rpass">Password (min 6 characters)</label><div class="control"><input id="rpass" type="password" autocomplete="new-password" required><button type="button" class="toggle" data-for="rpass">Show</button></div></div>
+        <div class="field"><label for="rpass2">Confirm password</label><input id="rpass2" type="password" autocomplete="new-password" required></div>
+        <button class="btn" id="upBtn"><span class="spinner"></span><span>Create my account</span></button>
+      </form>
+
+      <p class="staff">Staff: <a href="login-admin.html">Administrator</a><a href="login-coordinator.html">Coordinator</a><a href="login-faculty.html">Research faculty</a></p>
+    </div>
+  </main>
+</div>
+
+<div class="boot" id="boot"><div class="spinner"></div><span>Checking your session…</span></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence,browserSessionPersistence,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,get,set,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const cfg={apiKey:"AIzaSyD6lODBBgQ7BcPTZROiahPVCAClvk_vX7U",authDomain:"lms-187f0.firebaseapp.com",databaseURL:"https://lms-187f0-default-rtdb.firebaseio.com",projectId:"lms-187f0",storageBucket:"lms-187f0.firebasestorage.app",messagingSenderId:"50010372847",appId:"1:50010372847:web:8c9817b9bbb77d7aeff91a",measurementId:"G-60S78E401S"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
+const $=id=>document.getElementById(id),SESSION="lms_session";
+const PORTALS={admin:"admin.html",coordinator:"coordinator.html",faculty:"faculty.html",student:"student.html"};
+document.getElementById("year").textContent=new Date().getFullYear();
+let busy=false,redirecting=false;
+
+const msg=(t,x)=>{const m=$("message");m.className="msg show "+t;m.textContent=x};
+const clr=()=>{$("message").className="msg";$("message").textContent=""};
+const load=(btn,on,label)=>{busy=on;btn.disabled=on;btn.classList.toggle("loading",on);btn.lastElementChild.textContent=label};
+const friendly=e=>({"auth/invalid-email":"That email address is not valid.","auth/user-disabled":"This account has been disabled. Contact your administrator.","auth/user-not-found":"Email or password is incorrect.","auth/wrong-password":"Email or password is incorrect.","auth/invalid-credential":"Email or password is incorrect.","auth/invalid-login-credentials":"Email or password is incorrect.","auth/too-many-requests":"Too many attempts. Wait a few minutes or reset your password.","auth/network-request-failed":"Cannot reach the server. Check your internet connection.","auth/email-already-in-use":"That email already has an account. Use the Sign in tab instead.","auth/weak-password":"Password must be at least 6 characters."}[e&&e.code]||(/permission/i.test(e&&e.message||"")?"The database rules do not allow this yet. Ask the administrator to publish the latest database rules.":"Something went wrong. Please try again."));
+
+/* tabs */
+function tab(up){$("tabIn").setAttribute("aria-selected",!up);$("tabUp").setAttribute("aria-selected",up);$("inForm").hidden=up;$("upForm").hidden=!up;clr();
+  $("ttl").textContent=up?"Create your student account":"Student sign in";
+  $("sub").textContent=up?"Register once, then choose a course and take its entry test.":"Welcome back. Sign in to choose a course and continue learning.";
+  if(up)loadStates()}
+$("tabIn").onclick=()=>tab(false);$("tabUp").onclick=()=>tab(true);
+if(location.hash==="#register")tab(true);
+document.querySelectorAll(".toggle").forEach(b=>b.onclick=()=>{const i=$(b.dataset.for),h=i.type==="text";i.type=h?"password":"text";b.textContent=h?"Show":"Hide"});
+
+/* states list */
+let statesLoaded=false;
+async function loadStates(){
+  if(statesLoaded)return;const sel=$("rstate");
+  try{const v=(await get(ref(db,"states"))).val()||{};
+    const list=Object.entries(v).filter(([,s])=>s.status!=="inactive").sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name)));
+    sel.innerHTML=`<option value="">${list.length?"Select your state…":"No states available yet"}</option>`+list.map(([id,s])=>`<option value="${id}">${String(s.name).replace(/[<&]/g,"")}</option>`).join("");statesLoaded=!!list.length;
+  }catch(e){sel.innerHTML=`<option value="">Could not load states</option>`}}
+
+/* routing after auth */
+async function route(user){
+  if(redirecting)return;
+  try{
+    const role=(await get(ref(db,`users/${user.uid}/role`))).val();const r=role?String(role).toLowerCase():null;
+    if(!r){await signOut(auth);sessionStorage.removeItem(SESSION);$("boot").hidden=true;load($("inBtn"),false,"Sign in");msg("error","No role is assigned to this account yet. Contact your administrator.");return}
+    redirecting=true;sessionStorage.setItem(SESSION,JSON.stringify({uid:user.uid,email:user.email,role:r,at:Date.now()}));
+    location.replace(PORTALS[r]||"student.html")
+  }catch(e){try{await signOut(auth)}catch(_){}$("boot").hidden=true;load($("inBtn"),false,"Sign in");msg("error",friendly(e))}}
+onAuthStateChanged(auth,u=>{if(u){if(!busy)route(u)}else{sessionStorage.removeItem(SESSION);if(!redirecting)$("boot").hidden=true}});
+
+/* sign in */
+$("inForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;clr();const em=$("iemail").value.trim(),pw=$("ipass").value;
+  if(!em||!pw)return msg("error","Enter both your email and password.");
+  load($("inBtn"),true,"Signing in…");
+  try{await setPersistence(auth,$("remember").checked?browserLocalPersistence:browserSessionPersistence);
+    const c=await signInWithEmailAndPassword(auth,em,pw);await route(c.user)}
+  catch(x){load($("inBtn"),false,"Sign in");$("ipass").value="";msg("error",friendly(x))}});
+$("forgot").onclick=async()=>{clr();const em=$("iemail").value.trim();if(!em)return msg("error","Type your email above first, then select Forgot password.");
+  try{await sendPasswordResetEmail(auth,em);msg("success",`If an account exists for ${em}, a reset link is on its way.`)}catch(x){msg("error",friendly(x))}};
+
+/* register */
+$("upForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;clr();
+  const name=$("rname").value.trim(),em=$("remail").value.trim(),ph=$("rphone").value.trim(),state=$("rstate").value,pw=$("rpass").value;
+  if(!name)return msg("error","Enter your full name.");if(!em)return msg("error","Enter your email.");
+  if(!state)return msg("error","Select your state.");if(pw.length<6)return msg("error","Password must be at least 6 characters.");
+  if(pw!==$("rpass2").value)return msg("error","The two passwords do not match.");
+  load($("upBtn"),true,"Creating account…");
+  let cred;
+  try{await setPersistence(auth,browserLocalPersistence);cred=await createUserWithEmailAndPassword(auth,em,pw)}
+  catch(x){load($("upBtn"),false,"Create my account");return msg("error",friendly(x))}
+  const uid=cred.user.uid,ts=serverTimestamp();
+  try{
+    await set(ref(db,`users/${uid}`),{name,email:em,phone:ph,role:"student",state,status:"active",createdAt:ts});
+    await set(ref(db,`students/${uid}`),{uid,name,email:em,phone:ph,studentId:"STU"+Date.now().toString().slice(-6),state,status:"active",selfRegistered:true,createdAt:ts});
+    redirecting=true;sessionStorage.setItem(SESSION,JSON.stringify({uid,email:em,role:"student",at:Date.now()}));
+    location.replace("student.html#enroll")
+  }catch(x){
+    try{await signOut(auth)}catch(_){}
+    load($("upBtn"),false,"Create my account");msg("error","Your sign-in account was created, but your profile could not be saved ("+friendly(x)+"). Try signing in; if that fails, contact your administrator.")}});
+</script>
+</body>
+</html>

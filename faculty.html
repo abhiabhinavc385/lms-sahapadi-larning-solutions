@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.jpg">
+<title>Coordinator · Sahapaati-The Learning Solutions LLP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2a12;--ink2:#7a4520;--sf:#f2b134;--bg:#f8f4f0;--card:#fff;--tx:#1a2a2a;--mu:#5a6c6c;--ln:#e6dcd2;--ok:#157347;--okb:#e6f4ec;--er:#b3261e;--erb:#fdecea;--wa:#8a5a00;--wab:#fff3d6;
+--h:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--b:"Public Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--b);background:var(--bg);color:var(--tx);line-height:1.5;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+.boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mu);text-align:center;padding:20px}
+.boot[hidden]{display:none}
+.sp{width:30px;height:30px;border:3px solid var(--ln);border-top-color:var(--ink2);border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+aside{position:fixed;inset:0 auto 0 0;width:250px;background:var(--ink);color:#fff;display:flex;flex-direction:column;z-index:40;transition:transform .2s}
+.brand{padding:18px 20px 12px;font:700 1.2rem var(--h)}
+.brand small{display:block;font:500 .85rem var(--b);color:var(--sf);margin-top:2px}
+nav{overflow-y:auto;padding:0 10px 20px;flex:1}
+nav h6{font:500 .78rem var(--b);color:#d1b49a;margin:16px 10px 4px}
+nav a{display:block;padding:8px 12px;border-radius:7px;color:#f0e0d2;text-decoration:none;font-size:.93rem;border-left:3px solid transparent}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a.on{background:rgba(255,255,255,.12);color:#fff;border-left-color:var(--sf);font-weight:600}
+.scrim{display:none;position:fixed;inset:0;background:rgba(40,20,5,.5);z-index:30}
+header{position:sticky;top:0;z-index:20;margin-left:250px;height:60px;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 24px}
+header h1{font:700 1.2rem var(--h);flex:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chip{font:600 .8rem var(--b);background:var(--wab);color:var(--wa);padding:2px 10px;border-radius:12px}
+.ib{position:relative;border:1px solid var(--ln);background:var(--card);border-radius:8px;height:38px;min-width:38px;padding:0 10px;cursor:pointer}
+#burger{display:none}
+.bd{position:absolute;top:-6px;right:-6px;background:var(--er);color:#fff;font-size:.7rem;border-radius:9px;padding:0 5px;min-width:18px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink2);color:#fff;border:0;font-weight:700;cursor:pointer}
+.pop{position:absolute;right:0;top:46px;width:min(320px,86vw);background:var(--card);border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px rgba(5,40,40,.15);padding:8px;display:none;z-index:50}
+.pop.show{display:block}.pop .it{padding:8px;border-bottom:1px solid var(--ln);font-size:.88rem}.pop .it:last-child{border:0}
+.pop button.row{width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px;cursor:pointer}
+.pop button.row:hover{background:var(--bg)}
+.wr{position:relative}
+main{margin-left:250px;padding:24px;max-width:1500px}
+.ban{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px;margin-bottom:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.ban b{font:700 1.8rem var(--h);display:block}.ban small{color:#e0c7b0}
+.ban .pf{text-align:right;font-size:.9rem;color:#ecd9c8}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.k{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px;border-top:3px solid var(--sf)}
+.k b{display:block;font:700 1.9rem var(--h);color:var(--ink2)}.k span{color:var(--mu);font-size:.88rem}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pn{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px}
+.pn h3{font:700 1.05rem var(--h);margin-bottom:12px}
+.br{display:grid;grid-template-columns:minmax(80px,1.1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;font-size:.86rem}
+.br div{background:var(--bg);border-radius:5px;height:10px;overflow:hidden}.br div i{display:block;height:100%;background:var(--ink2)}
+.br span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.tb input,.tb select{height:40px;border:1.5px solid var(--ln);border-radius:8px;padding:0 12px;background:var(--card)}
+.tb input{flex:1;min-width:180px}
+.btn{height:40px;padding:0 16px;border-radius:8px;border:0;background:var(--ink2);color:#fff;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--ink2);border:1.5px solid var(--ln)}.btn.dg{background:var(--er)}
+.btn:disabled{opacity:.6;cursor:wait}
+.tw{background:var(--card);border:1px solid var(--ln);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+th{background:#fbf7f3;font-weight:600;color:var(--mu)}
+td.ac{display:flex;gap:6px}td.ac button{border:1px solid var(--ln);background:var(--card);border-radius:6px;padding:3px 9px;cursor:pointer;font-size:.82rem}
+td.ac button.d{color:var(--er)}
+.em{padding:34px;text-align:center;color:var(--mu)}
+.bg{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.8rem;font-weight:600;background:var(--wab);color:var(--wa)}
+.bg.g{background:var(--okb);color:var(--ok)}.bg.r{background:var(--erb);color:var(--er)}
+.pg{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:12px;color:var(--mu);font-size:.88rem}
+dialog{border:0;border-radius:12px;padding:0;width:min(620px,94vw);box-shadow:0 20px 60px rgba(5,40,40,.35)}
+dialog::backdrop{background:rgba(40,20,5,.5)}
+dialog form,dialog .dv{padding:22px;max-height:90vh;overflow:auto}
+dialog h2{font:700 1.25rem var(--h);margin-bottom:14px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .w{grid-column:1/-1}
+.fg label{display:block;font-weight:600;font-size:.86rem;margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;border:1.5px solid var(--ln);border-radius:8px;padding:9px 11px;background:#fff}
+.fg textarea{min-height:84px;resize:vertical}
+.fe{background:var(--erb);color:var(--er);padding:9px 12px;border-radius:8px;margin-top:12px;display:none;font-size:.9rem}
+.fa{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.dl{display:grid;grid-template-columns:140px 1fr;gap:8px 12px;font-size:.92rem}.dl dt{color:var(--mu)}.dl dd{margin:0;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:grid;gap:8px}
+#toast div{background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast div.e{background:var(--er)}
+@media(max-width:900px){aside{transform:translateX(-100%)}aside.open{transform:none}.scrim.show{display:block}header,main{margin-left:0}#burger{display:block}main{padding:16px}header{padding:0 14px}.fg{grid-template-columns:1fr}.ban .pf{text-align:left}}
+@media print{aside,header,.tb,.pg,.noprint{display:none!important}main{margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:2s!important;transition:none!important}}
+.brand img{width:40px;height:40px;flex:none;border-radius:9px;background:#fff;padding:2px;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="boot" id="boot"><div class="sp"></div><span id="bootMsg">Checking your access…</span></div>
+<div class="scrim" id="scrim"></div>
+<aside id="side"><div class="brand" style="display:flex;gap:10px;align-items:center"><img src="assets/logo.jpg" alt="Sahapaati-The Learning Solutions LLP logo"><div>Sahapaati-The Learning Solutions LLP<small>Research Faculty · <span id="sbState"></span></small></div></div><nav id="nav"></nav></aside>
+<header>
+  <button class="ib" id="burger" aria-label="Open menu">☰</button>
+  <h1><span id="ttl">Dashboard</span><span class="chip" id="chip"></span></h1>
+  <div class="wr"><button class="av" id="avb" aria-label="Profile">F</button>
+    <div class="pop" id="prof"><div class="it"><b id="pn"></b><br><span id="pe" style="color:var(--mu)"></span><br><span id="ps" style="color:var(--mu)"></span></div><button class="row" onclick="location.hash='profile'">My profile</button><button class="row" id="out">Log out</button></div></div>
+</header>
+<main id="view"></main>
+<div id="toast" aria-live="polite"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,get,onValue,query,orderByChild,equalTo,update,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const cfg={apiKey:"AIzaSyD6lODBBgQ7BcPTZROiahPVCAClvk_vX7U",authDomain:"lms-187f0.firebaseapp.com",databaseURL:"https://lms-187f0-default-rtdb.firebaseio.com",projectId:"lms-187f0",storageBucket:"lms-187f0.firebasestorage.app",messagingSenderId:"50010372847",appId:"1:50010372847:web:8c9817b9bbb77d7aeff91a",measurementId:"G-60S78E401S"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
+const PORTALS={admin:"admin.html",coordinator:"coordinator.html",student:"student.html"};
+const LOGIN="login-faculty.html";
+
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const E=o=>Object.entries(o||{}),V_=o=>Object.values(o||{});
+const T=v=>esc(v===undefined||v===null||v===""?"—":v);
+const fmt=(v,t)=>{if(!v)return"—";const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString(undefined,t?{dateStyle:"medium",timeStyle:"short"}:{dateStyle:"medium"})};
+const toast=(t,e)=>{const d=document.createElement("div");d.textContent=t;if(e)d.className="e";$("#toast").append(d);setTimeout(()=>d.remove(),3800)};
+const errMsg=e=>/permission/i.test(e?.message||"")?"Not allowed. Your account cannot do that.":(e?.message||"Something went wrong.");
+const badge=v=>{if(!v)return"—";const s=String(v).toLowerCase(),c=/^(active|approved)$/.test(s)?"g":/^(inactive|rejected)$/.test(s)?"r":"";return `<span class="bg ${c}">${esc(v)}</span>`};
+
+let UID,ME,P={},F={},ST="",STN="";
+const D={registrations:{},announcements:{}},loaded={},part={announcements:[{},{}]};
+const view=$("#view");let cur="dashboard",Q="",SF="";
+const NAV=[["dashboard","Dashboard"],["students","My research students"],["announcements","Announcements"],["profile","My profile"]];
+const regs=()=>E(D.registrations).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+const anns=()=>V_(D.announcements).filter(a=>a.audience!=="students"&&a.audience!=="coordinators").sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+
+function nav(){$("#nav").innerHTML=NAV.map(([k,t])=>`<a href="#${k}" data-k="${k}">${t}</a>`).join("")}
+function route(){
+  const k=(location.hash||"#dashboard").slice(1);cur=NAV.some(n=>n[0]===k)?k:"dashboard";Q="";SF="";
+  $("#ttl").textContent=NAV.find(n=>n[0]===cur)[1];
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===cur));
+  closeSide();paint(1);window.scrollTo(0,0)}
+function paint(force){
+  if(!loaded.registrations||!loaded.announcements){view.innerHTML=`<div class="pn"><div class="sp" style="margin:20px auto"></div></div>`;return}
+  if(cur==="profile"){if(force||!$("#pf"))profile();return}
+  if(cur==="students"){if(force||!$("#tbl"))studentsShell();studentsTable();return}
+  if(cur==="announcements")return annView();
+  dash()}
+
+function dash(){
+  const r=regs().map(x=>x[1]),c=s=>r.filter(x=>(x.status||"pending")===s).length;
+  const K=[["Registered students",r.filter(x=>x.status!=="rejected").length],["Pending approval",c("pending")],["Approved",c("approved")],["Not approved",c("rejected")]];
+  const recent=regs().slice(0,6);
+  view.innerHTML=`<div class="ban"><div><small>Welcome</small><b>${esc(F.name||P.name||"Research faculty")}</b></div><div class="pf">${esc(ME.email)}<br>${F.department?esc(F.department)+" · ":""}${esc(STN)}${F.specialization?"<br>Research area: "+esc(F.specialization):""}</div></div>
+  <div class="kp">${K.map(([l,v])=>`<div class="k"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+  <div class="g2"><div class="pn"><h3>Latest registrations</h3>${recent.length?recent.map(([,x])=>`<div class="br" style="grid-template-columns:1fr auto"><span>${esc(x.studentName||"Student")}${x.topic?` · ${esc(x.topic)}`:""}</span>${badge(x.status||"pending")}</div>`).join(""):`<p class="em">No students have registered with you yet.</p>`}</div>
+  <div class="pn"><h3>Latest announcements</h3>${anns().slice(0,3).map(a=>`<div style="margin-bottom:10px"><b>${esc(a.title)}</b> <small style="color:var(--mu)">${fmt(a.createdAt)}</small><p style="color:var(--mu);font-size:.9rem">${esc(a.message)}</p></div>`).join("")||`<p class="em">No announcements.</p>`}</div></div>`}
+
+function studentsShell(){
+  view.innerHTML=`<div class="tb"><input id="q" type="search" placeholder="Search by name, student ID, topic…" aria-label="Search"><select id="stf" aria-label="Filter by status"><option value="">All statuses</option><option>pending</option><option>approved</option><option>rejected</option></select></div><div id="tbl"></div>`;
+  $("#q").oninput=e=>{Q=e.target.value.toLowerCase();studentsTable()};$("#stf").onchange=e=>{SF=e.target.value;studentsTable()}}
+function studentsTable(){
+  const box=$("#tbl");if(!box)return;
+  const rows=regs().filter(([,x])=>(!SF||(x.status||"pending")===SF)&&(!Q||[x.studentName,x.studentCode,x.studentEmail,x.topic,x.notes].join(" ").toLowerCase().includes(Q)));
+  box.innerHTML=`<div class="tw"><table><thead><tr><th>Student</th><th>Student ID</th><th>Email</th><th>Research topic / area</th><th>Student note</th><th>Status</th><th>Coordinator remarks</th><th>Registered</th></tr></thead><tbody>`+
+   (rows.length?rows.map(([,x])=>`<tr><td>${T(x.studentName)}</td><td>${T(x.studentCode)}</td><td>${T(x.studentEmail)}</td><td>${T(x.topic)}</td><td>${T(x.notes)}</td><td>${badge(x.status||"pending")}</td><td>${T(x.remarks)}</td><td>${fmt(x.createdAt)}</td></tr>`).join(""):`<tr><td colspan="8" class="em">${regs().length?"No matches.":"No students have registered with you yet."}</td></tr>`)+`</tbody></table></div><div class="pg"><span>${rows.length} student${rows.length===1?"":"s"}</span></div>`}
+
+function annView(){
+  const a=anns();view.innerHTML=a.length?a.map(x=>`<div class="pn" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px"><h3 style="margin:0">${esc(x.title)}</h3><span style="color:var(--mu)">${fmt(x.createdAt)}</span></div><p style="white-space:pre-wrap;margin-top:8px">${esc(x.message)}</p></div>`).join(""):`<div class="pn"><p class="em">No announcements.</p></div>`}
+
+function profile(){
+  const ro=(l,v)=>`<div><label>${l}</label><input value="${esc(v||"")}" readonly></div>`;
+  view.innerHTML=`<div class="pn"><form id="pf" class="fg" novalidate>
+   <div><label for="pnm">Name *</label><input id="pnm" value="${esc(F.name)}" maxlength="80"></div>
+   <div><label for="pph">Phone</label><input id="pph" type="tel" value="${esc(F.phone)}" maxlength="30"></div>
+   <div><label for="pdp">Department</label><input id="pdp" value="${esc(F.department)}" maxlength="80"></div>
+   <div><label for="psp">Research area / specialization</label><input id="psp" value="${esc(F.specialization)}" maxlength="120"></div>
+   ${ro("Email",ME.email)}${ro("State",STN)}${ro("Account status",F.status||P.status)}
+   <p class="w" style="color:var(--mu);font-size:.85rem">Email, state and status are managed by your coordinator.</p>
+   <div class="fe" id="pe2" role="alert"></div><div class="fa w"><button class="btn" id="psv">Save changes</button></div></form></div>`;
+  $("#pf").onsubmit=async e=>{e.preventDefault();const n=$("#pnm").value.trim(),fe=$("#pe2");
+    if(!n){fe.textContent="Name is required.";fe.style.display="block";return}
+    const b=$("#psv");b.disabled=true;b.textContent="Saving…";
+    try{await update(ref(db),{[`researchFaculty/${UID}/name`]:n,[`researchFaculty/${UID}/phone`]:$("#pph").value.trim(),[`researchFaculty/${UID}/department`]:$("#pdp").value.trim(),[`researchFaculty/${UID}/specialization`]:$("#psp").value.trim(),[`researchFaculty/${UID}/updatedAt`]:serverTimestamp()});fe.style.display="none";toast("Profile updated.")}
+    catch(x){fe.textContent=errMsg(x);fe.style.display="block"}finally{b.disabled=false;b.textContent="Save changes"}}}
+
+function header(){const n=F.name||P.name||ME.email;$("#pn").textContent=n;$("#pe").textContent=ME.email;$("#ps").textContent="State: "+STN;$("#avb").textContent=n.charAt(0).toUpperCase()}
+const openSide=()=>{$("#side").classList.add("open");$("#scrim").classList.add("show")},closeSide=()=>{$("#side").classList.remove("open");$("#scrim").classList.remove("show")};
+$("#burger").onclick=openSide;$("#scrim").onclick=closeSide;
+$("#avb").onclick=e=>{e.stopPropagation();$("#prof").classList.toggle("show")};
+document.addEventListener("click",e=>{if(!e.target.closest(".pop"))$("#prof").classList.remove("show")});
+$("#out").onclick=async()=>{sessionStorage.removeItem("lms_session");await signOut(auth);location.replace(LOGIN)};
+
+let raf;const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>paint())};
+function listen(){
+  const err=n=>e=>{loaded[n]=1;toast(`Cannot read ${n}: ${errMsg(e)}`,1);refresh()};
+  onValue(ref(db,`researchFaculty/${UID}`),s=>{F=s.val()||F;header();refresh()},()=>{});
+  onValue(query(ref(db,"researchRegistrations"),orderByChild("faculty"),equalTo(UID)),s=>{D.registrations=s.val()||{};loaded.registrations=1;refresh()},err("registrations"));
+  [ST,""].forEach((val,i)=>onValue(query(ref(db,"announcements"),orderByChild("state"),equalTo(val)),s=>{part.announcements[i]=s.val()||{};D.announcements=Object.assign({},part.announcements[1],part.announcements[0]);loaded.announcements=1;refresh()},err("announcements")))}
+
+let started=false;
+const stop=(msg,go)=>{$("#bootMsg").textContent=msg;setTimeout(go,1800)};
+onAuthStateChanged(auth,async u=>{
+  if(!u){location.replace(LOGIN);return}
+  if(started)return;
+  try{
+    const rs=await get(ref(db,`users/${u.uid}/role`)),role=rs.exists()?String(rs.val()).toLowerCase():null;
+    if(role!=="faculty")return stop("Access denied. This area is for research faculty only. Redirecting…",async()=>{if(PORTALS[role])location.replace(PORTALS[role]);else{await signOut(auth);location.replace(LOGIN)}});
+    P=(await get(ref(db,`users/${u.uid}`))).val()||{};
+    if(P.status==="inactive")return stop("This account is inactive. Contact your coordinator.",async()=>{await signOut(auth);location.replace(LOGIN)});
+    started=true;ME=u;UID=u.uid;ST=P.state||"";
+    try{STN=(await get(ref(db,`states/${ST}`))).val()?.name||ST||"—"}catch(e){STN=ST||"—"}
+    $("#chip").textContent=STN;$("#sbState").textContent=STN;document.title=`Research Faculty · ${STN} · Sahapaati-The Learning Solutions LLP`;
+    header();nav();listen();window.addEventListener("hashchange",route);route();$("#boot").hidden=true;
+  }catch(e){$("#bootMsg").textContent="Could not verify access: "+errMsg(e)}
+});
+</script>
+</body>
+</html>

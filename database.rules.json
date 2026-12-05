@@ -1,0 +1,200 @@
+{
+  "rules": {
+    ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+    ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+    "users": {
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": "(auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && ((!data.exists() && newData.child('role').val() === 'faculty' && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (data.child('role').val() === 'faculty' && data.child('state').val() === root.child('users').child(auth.uid).child('state').val() && newData.child('role').val() === 'faculty' && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val()))) || (auth != null && $uid === auth.uid && !data.exists() && newData.child('role').val() === 'student' && newData.child('status').val() === 'active' && newData.child('email').val() === auth.token.email && root.child('states').child(newData.child('state').val()).exists())"
+      }
+    },
+    "coordinators": {
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid"
+      }
+    },
+    "states": {
+      ".read": "true"
+    },
+    "settings": {
+      ".read": "auth != null"
+    },
+    "courses": {
+      ".read": "auth != null"
+    },
+    "subjects": {
+      ".read": "auth != null"
+    },
+    "modules": {
+      ".read": "auth != null"
+    },
+    "lessons": {
+      ".read": "auth != null"
+    },
+    "materials": {
+      ".read": "auth != null"
+    },
+    "assignments": {
+      ".read": "auth != null"
+    },
+    "exams": {
+      ".read": "auth != null"
+    },
+    "students": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()",
+      ".indexOn": [
+        "state"
+      ],
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": "(auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'coordinator' && data.child('state').val() === root.child('users').child(auth.uid).child('state').val() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || ($uid === auth.uid && root.child('users').child(auth.uid).child('role').val() === 'student' && data.exists() && newData.child('email').val() === data.child('email').val() && newData.child('studentId').val() === data.child('studentId').val() && newData.child('state').val() === data.child('state').val() && newData.child('course').val() === data.child('course').val() && newData.child('status').val() === data.child('status').val()))) || (auth != null && $uid === auth.uid && !data.exists() && root.child('users').child(auth.uid).child('role').val() === 'student' && newData.child('email').val() === auth.token.email && newData.child('status').val() === 'active' && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())"
+      }
+    },
+    "progress": {
+      "$uid": {
+        ".read": "auth != null && ($uid === auth.uid || (root.child('users').child(auth.uid).child('role').val() === 'coordinator' && root.child('students').child($uid).child('state').val() === root.child('users').child(auth.uid).child('state').val()))",
+        ".write": "auth != null && $uid === auth.uid"
+      }
+    },
+    "enrollments": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()) || (root.child('users').child(auth.uid).child('role').val() === 'student' && query.orderByChild === 'student' && query.equalTo === auth.uid))",
+      ".indexOn": [
+        "state",
+        "student"
+      ],
+      "$id": {
+        ".write": "(auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && ((data.exists() && data.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (!data.exists() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) && (!newData.exists() || newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) || (auth != null && root.child('users').child(auth.uid).child('role').val() === 'student' && !data.exists() && $id === auth.uid + '_' + newData.child('course').val() && newData.child('student').val() === auth.uid && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val() && newData.child('status').val() === 'active' && root.child('courses').child(newData.child('course').val()).child('status').val() === 'active' && (root.child('courses').child(newData.child('course').val()).child('entryTest').val() === 'none' || root.child('entryResults').child($id).child('passed').val() === true))"
+      }
+    },
+    "results": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()) || (root.child('users').child(auth.uid).child('role').val() === 'student' && query.orderByChild === 'student' && query.equalTo === auth.uid))",
+      ".indexOn": [
+        "state",
+        "student"
+      ]
+    },
+    "certificates": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()) || (root.child('users').child(auth.uid).child('role').val() === 'student' && query.orderByChild === 'student' && query.equalTo === auth.uid))",
+      ".indexOn": [
+        "state",
+        "student"
+      ]
+    },
+    "submissions": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()) || (root.child('users').child(auth.uid).child('role').val() === 'student' && query.orderByChild === 'student' && query.equalTo === auth.uid))",
+      ".indexOn": [
+        "state",
+        "student"
+      ],
+      "$id": {
+        ".write": "(auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && ((data.exists() && data.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (!data.exists() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) && (!newData.exists() || newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) || (auth != null && root.child('users').child(auth.uid).child('role').val() === 'student' && newData.child('student').val() === auth.uid && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val() && newData.child('status').val() === 'submitted' && !newData.child('marks').exists() && (!data.exists() || (data.child('student').val() === auth.uid && data.child('status').val() !== 'evaluated')))"
+      }
+    },
+    "attempts": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()) || (root.child('users').child(auth.uid).child('role').val() === 'student' && query.orderByChild === 'student' && query.equalTo === auth.uid))",
+      ".indexOn": [
+        "state",
+        "student"
+      ],
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'student' && ((!data.exists() && newData.child('student').val() === auth.uid && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (data.child('student').val() === auth.uid && newData.child('student').val() === auth.uid))"
+      }
+    },
+    "questions": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'student' && query.orderByChild === 'exam'",
+      ".indexOn": [
+        "exam"
+      ]
+    },
+    "answerKeys": {
+      "$eid": {
+        ".read": "auth != null && root.child('submittedExams').child(auth.uid).child($eid).exists()"
+      }
+    },
+    "submittedExams": {
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        "$eid": {
+          ".write": "auth != null && $uid === auth.uid && root.child('attempts').child(newData.val()).child('student').val() === auth.uid && root.child('attempts').child(newData.val()).child('status').val() === 'submitted' && root.child('attempts').child(newData.val()).child('exam').val() === $eid"
+        }
+      }
+    },
+    "announcements": {
+      ".read": "auth != null && query.orderByChild === 'state' && (query.equalTo === root.child('users').child(auth.uid).child('state').val() || query.equalTo === '')",
+      ".indexOn": [
+        "state"
+      ],
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && ((data.exists() && data.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (!data.exists() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) && (!newData.exists() || newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())"
+      }
+    },
+    "notifications": {
+      ".read": "auth != null && query.orderByChild === 'state' && (query.equalTo === root.child('users').child(auth.uid).child('state').val() || query.equalTo === '')",
+      ".indexOn": [
+        "state"
+      ],
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && ((data.exists() && data.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (!data.exists() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) && (!newData.exists() || newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())"
+      }
+    },
+    "activityLogs": {
+      "$id": {
+        ".write": "auth != null && !data.exists() && newData.child('actorUid').val() === auth.uid"
+      }
+    },
+    "researchFaculty": {
+      ".read": "auth != null && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()",
+      ".indexOn": [
+        "state"
+      ],
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": "(auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && ((data.exists() && data.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (!data.exists() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) && (!newData.exists() || newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) || (auth != null && root.child('users').child(auth.uid).child('role').val() === 'faculty' && $uid === auth.uid && data.exists() && newData.child('email').val() === data.child('email').val() && newData.child('state').val() === data.child('state').val() && newData.child('status').val() === data.child('status').val())"
+      }
+    },
+    "researchRegistrations": {
+      ".read": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()) || (root.child('users').child(auth.uid).child('role').val() === 'student' && query.orderByChild === 'student' && query.equalTo === auth.uid) || (root.child('users').child(auth.uid).child('role').val() === 'faculty' && query.orderByChild === 'faculty' && query.equalTo === auth.uid))",
+      ".indexOn": [
+        "state",
+        "student",
+        "faculty"
+      ],
+      "$id": {
+        ".write": "(auth != null && root.child('users').child(auth.uid).child('role').val() === 'coordinator' && ((data.exists() && data.child('state').val() === root.child('users').child(auth.uid).child('state').val()) || (!data.exists() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) && (!newData.exists() || newData.child('state').val() === root.child('users').child(auth.uid).child('state').val())) || (auth != null && root.child('users').child(auth.uid).child('role').val() === 'student' && $id === auth.uid && newData.child('student').val() === auth.uid && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val() && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() !== 'approved') && root.child('researchFaculty').child(newData.child('faculty').val()).child('state').val() === root.child('users').child(auth.uid).child('state').val() && root.child('researchFaculty').child(newData.child('faculty').val()).child('status').val() !== 'inactive')"
+      }
+    },
+    "schools": {
+      ".read": "auth != null"
+    },
+    "entryQuestions": {
+      ".read": "auth != null && query.orderByChild === 'course'",
+      ".indexOn": [
+        "course"
+      ]
+    },
+    "entryKeys": {
+      "$cid": {
+        ".read": "auth != null && root.child('entryAnswers').child(auth.uid + '_' + $cid).exists()"
+      }
+    },
+    "entryAnswers": {
+      ".read": "auth != null && query.orderByChild === 'student' && query.equalTo === auth.uid",
+      ".indexOn": [
+        "student"
+      ],
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'student' && newData.child('student').val() === auth.uid && $id === auth.uid + '_' + newData.child('course').val() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val() && (!data.exists() || data.child('student').val() === auth.uid)"
+      }
+    },
+    "entryResults": {
+      ".read": "auth != null && ((query.orderByChild === 'student' && query.equalTo === auth.uid) || (root.child('users').child(auth.uid).child('role').val() === 'coordinator' && query.orderByChild === 'state' && query.equalTo === root.child('users').child(auth.uid).child('state').val()))",
+      ".indexOn": [
+        "student",
+        "state"
+      ],
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'student' && newData.child('student').val() === auth.uid && $id === auth.uid + '_' + newData.child('course').val() && newData.child('state').val() === root.child('users').child(auth.uid).child('state').val() && root.child('entryAnswers').child($id).exists() && (!data.exists() || data.child('passed').val() !== true) && (newData.child('passed').val() !== true || !root.child('courses').child(newData.child('course').val()).child('entryPass').exists() || newData.child('percent').val() >= root.child('courses').child(newData.child('course').val()).child('entryPass').val())"
+      }
+    }
+  }
+}
